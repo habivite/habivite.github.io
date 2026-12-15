@@ -134,7 +134,18 @@ a{color:inherit}
 /* closed envelope scene */
 .closed-layer{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 24px 54px;transition:opacity 1.25s ease,transform 1.25s ease,filter 1.25s ease}
 .stage[data-phase="reveal"] .closed-layer,.stage[data-phase="final"] .closed-layer{opacity:0;pointer-events:none;transform:scale(1.035);filter:blur(3px)}
-.tap-hint{font-family:"Cinzel",serif;letter-spacing:.34em;font-size:.68rem;text-transform:uppercase;text-align:center;opacity:.95;text-shadow:0 2px 14px rgba(0,0,0,.75);margin:0 0 34px;direction:ltr}
+.closed-intro{text-align:center;margin-bottom:30px;transition:opacity .55s ease,transform .55s ease;text-shadow:0 3px 18px rgba(0,0,0,.82)}
+.closed-occ{font-family:"Cinzel",serif;font-size:.7rem;letter-spacing:.38em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.closed-names{font-family:"Great Vibes",cursive;font-size:clamp(2rem,9vw,2.85rem);line-height:1.28;color:#fff8ec;max-width:360px}
+.stage.light .closed-names{color:var(--stage-ink);text-shadow:0 2px 16px rgba(255,250,242,.9)}
+.typing-cursor{display:inline-block;width:2px;height:.82em;margin-inline-start:5px;vertical-align:-.08em;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:typingBlink .85s steps(1) infinite}
+.typing-cursor[hidden]{display:none}
+@keyframes typingBlink{0%,45%{opacity:1}46%,100%{opacity:0}}
+.closed-names.arabic-names,.flow-names.arabic-names{font-family:"Aref Ruqaa",serif}
+.closed-date{font-family:"Cinzel",serif;font-size:.76rem;letter-spacing:.14em;margin:10px 0 0;opacity:.94}
+.stage[data-phase="opening"] .closed-intro{opacity:0;transform:translateY(-14px)}
+.seal{width:64px;height:64px;min-height:64px;box-shadow:0 0 0 6px rgba(227,197,140,.12),0 0 34px rgba(227,197,140,.48),0 13px 24px rgba(0,0,0,.42),inset 0 2px 5px rgba(255,255,255,.32),inset 0 -7px 13px rgba(0,0,0,.42)}
+.tap-hint{font-family:"Cinzel",serif;letter-spacing:.34em;font-size:.68rem;text-transform:uppercase;text-align:center;opacity:.95;text-shadow:0 2px 14px rgba(0,0,0,.75);margin:30px 0 0;direction:ltr}
 .tap-hint.ar{font-family:"Amiri",serif;letter-spacing:.08em;font-size:.98rem;text-transform:none;direction:rtl;margin:34px 0 0}
 .stage.light .tap-hint{text-shadow:0 2px 14px rgba(255,250,242,.8)}
 .envelope{position:relative;width:min(350px,78%);aspect-ratio:1.58;perspective:1100px;filter:drop-shadow(0 34px 34px rgba(0,0,0,.48));transition:transform 1.5s cubic-bezier(.22,1,.36,1),opacity 1.2s ease}
@@ -246,6 +257,11 @@ a{color:inherit}
 .qr-box.show{display:block}
 .qr-box img,.qr-box canvas{display:block;width:104px;height:104px}
 .qr-cap{font-family:"Tajawal",sans-serif;font-size:.8rem;font-weight:800;margin-top:10px;opacity:.85}
+.map-btn{margin-top:14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid var(--accent);background:rgba(8,2,5,.48);color:#fff8ec;border-radius:999px;padding:9px 20px;font-family:"Tajawal",sans-serif;font-size:.94rem;font-weight:800;text-decoration:none;backdrop-filter:blur(7px);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.map-btn:hover{filter:brightness(1.18)}
+.stage.light .map-btn{background:rgba(255,250,242,.72);color:#5b2731}
+.map-btn[hidden],.rsvp-jump[hidden]{display:none!important}
+.rsvp-jump{margin-top:20px}
 .cover-photo{display:none;width:132px;height:132px;border-radius:50%;overflow:hidden;border:3px solid var(--accent);box-shadow:0 18px 38px rgba(0,0,0,.38);margin:18px auto 2px}
 .cover-photo.show{display:block}
 .cover-photo img{width:100%;height:100%;object-fit:cover;display:block}
@@ -448,6 +464,7 @@ a{color:inherit}
       <div class="stage-final-bg" id="stageFinalBg"></div>
       <div class="stage-shade"></div><div class="stage-grain"></div>
       <div class="gate gate-a" id="gateA"></div><div class="gate gate-b" id="gateB"></div>
+      <div class="fall-layer" id="fallLayer" aria-hidden="true"></div>
       <div class="bar bar-top"></div><div class="bar bar-bottom"></div>
       <div class="stage-top">
         <span class="occ-label" id="stageOccLabel">You're Invited</span>
@@ -462,6 +479,11 @@ a{color:inherit}
       </div>
 
       <div class="closed-layer" id="closedLayer">
+        <div class="closed-intro">
+          <p class="closed-occ sync-occ">The Engagement</p>
+          <div class="closed-names" id="closedNames"><span class="sync-name1">Ahmed Sami</span> <span class="sync-amp">&amp;</span> <span class="sync-name2">Habiba Khaled</span><span class="typing-cursor" id="typingCursor" aria-hidden="true" hidden></span></div>
+          <p class="closed-date sync-date">—</p>
+        </div>
         <div class="envelope" id="envelope">
           <div class="env-back"></div>
           <div class="env-letter"><b><span class="sync-name1">Ahmed Sami</span> <span class="sync-amp">&amp;</span> <span class="sync-name2">Habiba Khaled</span></b><span class="sync-occ">The Engagement</span><span class="sync-date">—</span></div>
@@ -503,6 +525,7 @@ a{color:inherit}
             <div class="detail-row">📍 <span class="sync-venue"></span></div>
             <div class="detail-row">⏳ <span class="sync-count">—</span></div>
           </div>
+          <a class="map-btn" id="mapBtn" href="#" target="_blank" rel="noopener" hidden>📍 Open in Maps</a>
           <div class="qr-box" id="qrBox"><div id="qrCode"></div></div>
           <div class="qr-cap" id="qrCap" style="display:none">Scan for the location</div>
         </article>
@@ -521,6 +544,7 @@ a{color:inherit}
           <div class="rule"><span class="sync-rule-symbol" aria-hidden="true">♥</span></div>
           <p id="finalGalleryText" style="margin:0;max-width:340px">Capture the day's sweetest moments and share them in the guest gallery, so the joy lives on in everyone's photos.</p>
           <a class="btn btn-gold" id="finalGalleryLink" href="#guestGallery" style="margin-top:20px">Share Your Photos</a>
+          <a class="btn btn-gold rsvp-jump" id="rsvpJump" href="#guestActions" hidden>RSVP</a>
         </article>
       </div>
 
@@ -533,6 +557,64 @@ a{color:inherit}
       <audio id="musicAudio" loop preload="none"></audio>
     </div>
   </div>
+  <div class="guest-flow" id="guestFlow">
+    <p class="scroll-hint" aria-hidden="true">Scroll for the details ↓</p>
+    <section class="flow-card reveal-section" aria-label="Countdown">
+      <div class="flow-ornament sync-rule-symbol" aria-hidden="true">♥</div>
+      <h2>Counting the Moments</h2>
+      <p class="flow-date sync-date">—</p>
+      <div class="live-countdown" id="liveCountdown" aria-label="Time remaining">
+        <div><b id="cdDays">--</b><span>Days</span></div>
+        <div><b id="cdHours">--</b><span>Hours</span></div>
+        <div><b id="cdMinutes">--</b><span>Minutes</span></div>
+        <div><b id="cdSeconds">--</b><span>Seconds</span></div>
+      </div>
+      <p class="countdown-state" id="countdownState"></p>
+    </section>
+    <section class="flow-card reveal-section" aria-label="Event details">
+      <div class="flow-ornament sync-rule-symbol" aria-hidden="true">♥</div>
+      <h2>The Big Day</h2>
+      <p class="flow-names"><span class="sync-name1"></span> <span class="sync-amp">&amp;</span> <span class="sync-name2"></span></p>
+      <div class="flow-details">
+        <p>📅 <span class="sync-date">—</span></p>
+        <p>🕖 <span class="sync-time"></span></p>
+        <p>📍 <span class="sync-venue"></span></p>
+      </div>
+      <a class="map-btn flow-map" id="flowMapBtn" href="#" target="_blank" rel="noopener" hidden>📍 Get Directions</a>
+    </section>
+    <section class="flow-card reveal-section" id="flowNote" aria-label="A note for you">
+      <div class="flow-ornament sync-rule-symbol" aria-hidden="true">♥</div>
+      <h2>A Note for You</h2>
+      <p class="flow-message sync-msg"></p>
+    </section>
+  </div>
+  <section class="guest-actions" id="guestActions" aria-label="تأكيد الحضور" hidden>
+    <h2>تأكيد الحضور</h2>
+    <p class="guest-actions-intro">قولنا جاي ولا لأ، وسيب كلمة حلوة لو حابب.</p>
+    <div class="field">
+      <label for="rsvpName">اسمك</label>
+      <input id="rsvpName" type="text" maxlength="80" autocomplete="name" placeholder="اكتب اسمك" />
+    </div>
+    <fieldset class="rsvp-choices">
+      <legend>هتيجي؟</legend>
+      <label><input type="radio" name="rsvpChoice" value="yes" /> جاي إن شاء الله</label>
+      <label><input type="radio" name="rsvpChoice" value="no" /> مش هقدر آجي</label>
+    </fieldset>
+    <div class="field">
+      <label for="rsvpDedication">رسالة إهداء <span class="hint">(اختياري)</span></label>
+      <textarea id="rsvpDedication" maxlength="500" placeholder="كلمة حلوة لصاحب المناسبة…"></textarea>
+    </div>
+    <p class="rsvp-error" id="rsvpError" aria-live="polite"></p>
+    <button class="btn btn-wa rsvp-send" id="rsvpSend" type="button">ابعت على واتساب</button>
+    <p class="rsvp-note">الزرار هيفتح واتساب برسالة جاهزة تبعتها لصاحب المناسبة. الرسالة مش بتتخزن في Habivite ولا بتظهر لباقي الضيوف.</p>
+  </section>
+  <section class="flow-card guest-thanks reveal-section" aria-label="Thank you">
+    <div class="thanks-fall sync-rule-symbol" aria-hidden="true">♥</div>
+    <h2>Thank You</h2>
+    <p>Your presence will make the day complete.</p>
+    <p class="flow-names"><span class="sync-name1"></span> <span class="sync-amp">&amp;</span> <span class="sync-name2"></span></p>
+  </section>
+  <button class="floating-music" id="floatingMusic" type="button" aria-label="تشغيل أو كتم الموسيقى" aria-pressed="false"><span aria-hidden="true">♪</span></button>
   <div class="guest-bar" id="guestBar">
     <p>Made with <span dir="ltr">Habivite</span> ✨</p>
     <a class="btn btn-gold" href="https://habivite.github.io/">Create Your Own Invitation</a>
@@ -753,6 +835,58 @@ body.guest .guest-bar{order:3;display:flex;flex-direction:column;align-items:cen
 .guest-bar p{margin:0;font-family:"Aref Ruqaa",serif;font-size:1.08rem;color:#fff8ec}
 .guest-bar .guest-credit{font-family:"Tajawal",sans-serif;font-size:.78rem;color:var(--muted)}
 .guest-bar .guest-credit a{color:var(--gold)}
+.guest-actions{display:none}
+body.guest.opened .guest-actions:not([hidden]){order:3;display:block;width:min(520px,100%);border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:linear-gradient(165deg,rgba(255,248,238,.09),rgba(255,248,238,.035));box-shadow:0 24px 60px rgba(0,0,0,.32)}
+.guest-actions h2{font-family:"Aref Ruqaa",serif;margin:0;color:#fff8ec;text-align:center;font-size:1.65rem;line-height:1.6}
+.guest-actions-intro{color:var(--muted);text-align:center;margin:2px 0 16px}
+.guest-actions .field{margin-top:13px}
+.rsvp-choices{border:0;padding:0;margin:15px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rsvp-choices legend{font-weight:800;margin-bottom:7px}
+.rsvp-choices label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;background:rgba(5,1,3,.35);font-weight:800;cursor:pointer}
+.rsvp-choices label:has(input:checked){border-color:var(--gold);background:rgba(227,197,140,.14)}
+.rsvp-choices input{accent-color:var(--gold2);width:18px;height:18px;flex:0 0 auto}
+.rsvp-error{min-height:1.5em;margin:8px 0 2px;color:#ffb4b4;font-weight:800;font-size:.9rem}
+.rsvp-send{width:100%;margin-top:4px}
+.rsvp-note{color:var(--muted);font-size:.84rem;text-align:center;margin:10px 0 0}
+.phone-warning{display:block;color:var(--muted);font-size:.8rem;line-height:1.65;margin-top:6px}
+@media(max-width:420px){.rsvp-choices{grid-template-columns:1fr}.guest-actions{padding:19px 16px}}
+/* interactive guest scroll, original Habivite styling */
+.guest-flow,.guest-thanks,.floating-music{display:none}
+body.guest.opened .guest-flow{order:2;display:flex;flex-direction:column;align-items:center;gap:18px;width:min(520px,100%);direction:ltr}
+body.guest.opened .guest-thanks{order:4;display:block;width:min(520px,100%);direction:ltr}
+body.guest .guest-bar{order:5;display:none}
+body.guest.opened .guest-bar{display:flex}
+.scroll-hint{margin:2px 0 0;font-family:"Cinzel",serif;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);animation:scrollHint 2.2s ease-in-out infinite}
+@keyframes scrollHint{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(5px);opacity:1}}
+.flow-card{width:100%;text-align:center;border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px;background:linear-gradient(165deg,rgba(18,7,11,.9),rgba(18,7,11,.82)),var(--guest-bg,none) center/cover no-repeat;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.flow-card h2{font-family:"Cinzel",serif;font-size:1.08rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:4px 0 14px}
+.flow-ornament,.thanks-fall{color:var(--gold);font-size:1.25rem;line-height:1}
+.flow-date{font-family:"Cinzel",serif;margin:0 0 18px;color:#fff8ec}
+.live-countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;direction:ltr}
+.live-countdown div{border:1px solid var(--line);border-radius:16px;background:rgba(5,1,3,.38);padding:14px 3px 10px}
+.live-countdown b{display:block;font-family:"Cinzel",serif;font-size:clamp(1.45rem,7vw,2.1rem);line-height:1.1;color:#fff8ec;font-variant-numeric:tabular-nums}
+.live-countdown span{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.countdown-state{margin:12px 0 0;color:var(--gold);font-family:Georgia,serif;font-style:italic}
+.countdown-state:empty{display:none}
+.flow-names{font-family:"Great Vibes",cursive;font-size:1.75rem;line-height:1.45;color:#fff8ec;margin:0 0 14px}
+.flow-details{display:grid;gap:9px}
+.flow-details p{margin:0;border:1px solid var(--line);border-radius:14px;background:rgba(5,1,3,.3);padding:10px 14px;font-family:Georgia,serif}
+.flow-map{border-color:var(--gold)}
+.flow-message{font-family:Georgia,serif;font-style:italic;font-size:1.05rem;line-height:1.9;margin:0}
+.guest-thanks p{font-family:Georgia,serif}
+.reveal-section{opacity:0;transform:translateY(26px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1)}
+.reveal-section.in{opacity:1;transform:none}
+.fall-layer{position:absolute;inset:0;z-index:25;overflow:hidden;pointer-events:none}
+.fall-piece{position:absolute;top:-34px;will-change:transform,opacity;animation:habiviteFall linear forwards}
+.fall-piece.petal{width:10px;height:17px;border-radius:100% 2px 100% 2px;background:linear-gradient(150deg,rgba(250,220,214,.96),rgba(196,105,122,.88) 58%,rgba(125,29,51,.92));box-shadow:inset 2px 0 3px rgba(255,255,255,.38),0 3px 8px rgba(0,0,0,.16);opacity:.92}
+.fall-piece.petal.gold{background:linear-gradient(150deg,rgba(250,238,210,.96),rgba(211,175,112,.9) 60%,rgba(154,116,52,.92))}
+.fall-piece.star{color:#e3c58c;font-size:18px;line-height:1;text-shadow:0 2px 10px rgba(227,197,140,.75)}
+@keyframes habiviteFall{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}8%{opacity:1}82%{opacity:.95}100%{transform:translate3d(var(--drift,40px),105svh,0) rotate(560deg);opacity:0}}
+body.guest .floating-music{display:grid;place-items:center;position:fixed;z-index:65;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:54px;height:54px;min-height:54px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(18,7,11,.82);color:#fff8ec;font-size:1.35rem;box-shadow:0 16px 38px rgba(0,0,0,.45);backdrop-filter:blur(9px)}
+body.guest .floating-music.on{background:linear-gradient(135deg,#ecd29c,#b98a45);color:#2a1608}
+body.guest .floating-music.on span{animation:musicPulse 1.6s ease-in-out infinite}
+@keyframes musicPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.reveal-section{opacity:1;transform:none;transition:none}.scroll-hint,body.guest .floating-music.on span{animation:none}.fall-layer{display:none}}
 </style>
 
 <section class="section" id="designs" aria-label="كل التصميمات">
@@ -783,8 +917,8 @@ body.guest .guest-bar{order:3;display:flex;flex-direction:column;align-items:cen
           <div class="field"><label for="timeInput">الساعة</label><input id="timeInput" type="time" value="19:00" /></div>
           <div class="field full"><label for="venueInput">المكان</label><input id="venueInput" type="text" value="Al Yasmin Hall — Nile Corniche, Cairo" maxlength="120" autocomplete="off" /></div>
           <div class="field full"><label for="msgInput">رسالة لطيفة للضيوف <span class="hint">(اختياري)</span></label><textarea id="msgInput" maxlength="300">Your presence will make our joy complete — we can't wait to share this beautiful night with you</textarea></div>
-          <div class="field"><label for="phoneInput">رقم تواصل للضيوف <span class="hint">(اختياري — بيظهر في نص الدعوة بس)</span></label><input id="phoneInput" type="tel" placeholder="01xxxxxxxxx" autocomplete="off" /></div>
-          <div class="field"><label for="qrInput">رابط المكان أو الدعوة <span class="hint">(بيظهر QR Code)</span></label><input id="qrInput" type="url" maxlength="500" placeholder="https://maps.google.com/..." autocomplete="off" dir="ltr" style="text-align:left" /></div>
+          <div class="field"><label for="phoneInput">رقم واتساب صاحب المناسبة لتأكيد الحضور <span class="hint">(اختياري)</span></label><input id="phoneInput" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="off" /><small class="phone-warning">لو كتبته، الرقم هيبقى موجود في لينك الضيوف، وكل اللي معاه اللينك يقدر يبعتله على واتساب. سيبه فاضي لو مش عايز قسم تأكيد الحضور يظهر.</small></div>
+          <div class="field"><label for="qrInput">رابط المكان على الخريطة <span class="hint">(اختياري — لزر الخريطة والـQR، ولو سيبته فاضي هنبحث باسم المكان)</span></label><input id="qrInput" type="url" maxlength="500" placeholder="https://maps.google.com/..." autocomplete="off" dir="ltr" style="text-align:left" /></div>
         </div>
       </section>
       <section class="panel" id="musicPanel" aria-label="تغيير الموسيقى">
@@ -843,7 +977,7 @@ body.guest .guest-bar{order:3;display:flex;flex-direction:column;align-items:cen
           <button class="btn btn-rose" id="downloadBtn" type="button">تحميل الدعوة صورة</button>
           <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">مشاركة واتساب</a>
           <button class="btn btn-gold span-all" id="guestLinkBtn" type="button">نسخ لينك الدعوة للضيوف</button>
-          <p class="guest-link-note">اللينك يشيل النص والتصميم والموسيقى، الصور المرفوعة مش بتسافر فيه.</p>
+          <p class="guest-link-note">اللينك يشيل النص والتصميم والموسيقى، ورقم واتساب تأكيد الحضور لو كتبته. الصور المرفوعة مش بتسافر فيه.</p>
           <input class="guest-link-fallback" id="guestLinkFallback" type="text" readonly hidden aria-label="لينك الدعوة للضيوف" />
           <button class="btn btn-ghost" id="copyBtn" type="button">نسخ نص الدعوة</button>
           <button class="btn btn-ghost" id="randomBtn" type="button">مثال جاهز للتجربة</button>
@@ -1090,10 +1224,12 @@ function countdownTextEn(){
 }
 
 /* ---------- guest link (?d=): invitation data travels in the URL, no server ----------
-   Versioned UTF-8 JSON -> base64url. Only text/design/library-music/https-QR travel:
-   never uploaded photos, uploaded or arbitrary-URL music, phone, package/price,
-   or any watermark flag. Decoded values are allowlist-validated and only ever
-   reach the page through textContent paths. */
+   Versioned UTF-8 JSON -> base64url. Text/design/library-music/https-location
+   travel, plus the host WhatsApp number only when the editor explicitly enters
+   it for RSVP (the editor warns it will be in the link). Never uploaded photos,
+   uploaded or arbitrary-URL music, package/price, or any watermark flag.
+   Decoded values are allowlist-validated and only ever reach the page through
+   textContent paths. RSVP/dedications are not stored: they open wa.me. */
 var GUEST_BASE="https://habivite.github.io/";
 var GUEST_MAX_PARAM=4096,GUEST_MAX_JSON=3072;
 var GUEST_CAPS={n1:60,n2:60,ven:120,msg:300,q:500};
@@ -1109,6 +1245,31 @@ function validHttpsUrl(v){
  if(!/^https:\/\/[^\s"'<>]+$/i.test(t))return null;
  try{var u=new URL(t);if(u.protocol!=="https:"||!u.hostname)return null;return u.href}catch(e){return null}
 }
+function normalizeWhatsAppPhone(v){
+ var t=String(v==null?"":v).trim()
+  .replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-1632)})
+  .replace(/[۰-۹]/g,function(c){return String(c.charCodeAt(0)-1776)})
+  .replace(/[\s\-().]/g,"");
+ if(!t)return "";
+ if(t.indexOf("00")===0)t="+"+t.slice(2);
+ if(/^01[0125]\d{8}$/.test(t))return "20"+t.slice(1);
+ if(t.charAt(0)==="+")t=t.slice(1);
+ return /^[1-9]\d{7,14}$/.test(t)?t:null;
+}
+function mapUrl(){
+ var q=validHttpsUrl(els.qr.value);
+ if(q)return q;
+ var venue=els.venue.value.trim();
+ return venue?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(venue):"";
+}
+function renderMapButton(){
+ var url=mapUrl();
+ [$("mapBtn"),$("flowMapBtn")].forEach(function(btn){
+  if(!btn)return;btn.hidden=!url;
+  if(url)btn.href=url;else btn.removeAttribute("href");
+ });
+ $("flowNote").hidden=!els.msg.value.trim();
+}
 function guestPayload(){
  var o=occasion(),d=design();
  var data={v:1,o:state.occasion,d:state.design};
@@ -1123,6 +1284,7 @@ function guestPayload(){
   if(LIBRARY_MUSIC[mid])data.m=mid;
  }
  var q=validHttpsUrl(els.qr.value);if(q)data.q=q;
+ var p=normalizeWhatsAppPhone(els.phone.value);if(p)data.p=p;
  return data;
 }
 function b64urlEncode(str){
@@ -1153,7 +1315,7 @@ function guestLink(){
 }
 function validGuestData(data){
  if(!data||typeof data!=="object"||Array.isArray(data))return null;
- var allowed={v:1,o:1,d:1,n1:1,n2:1,dt:1,tm:1,ven:1,msg:1,m:1,q:1};
+ var allowed={v:1,o:1,d:1,n1:1,n2:1,dt:1,tm:1,ven:1,msg:1,m:1,q:1,p:1};
  for(var k in data)if(!allowed[k])return null;
  if(data.v!==1)return null;
  if(typeof data.o!=="string"||!OCCASIONS[data.o])return null;
@@ -1186,6 +1348,10 @@ function validGuestData(data){
  if(data.q!==undefined){
   var q=validHttpsUrl(data.q);if(!q)return null;out.q=q;
  }
+ if(data.p!==undefined){
+  if(typeof data.p!=="string"||!/^[1-9]\d{7,14}$/.test(data.p))return null;
+  out.p=data.p;
+ }
  return out;
 }
 function parseGuestParam(){
@@ -1200,7 +1366,7 @@ function parseGuestParam(){
   return data?{data:data}:{invalid:true};
  }catch(e){return {invalid:true}}
 }
-var guestMode=false;
+var guestMode=false,guestRsvpPhone="";
 function enterGuestMode(data){
  guestMode=true;
  document.body.classList.add("guest");
@@ -1212,6 +1378,9 @@ function enterGuestMode(data){
  els.venue.value=data.ven||"";
  els.msg.value=data.msg||"";
  els.phone.value="";
+ guestRsvpPhone=data.p||"";
+ $("guestActions").hidden=!guestRsvpPhone;
+ $("rsvpJump").hidden=!guestRsvpPhone;
  els.qr.value=data.q||"";
  buildOccasions();applyOccasion(false);applyOccasionShape();buildDesigns();
  selectDesign(data.d,false);
@@ -1228,10 +1397,107 @@ function enterGuestMode(data){
  $("finalGalleryLink").style.display="none";
  var dots=$("pageDots").querySelectorAll("button");
  if(dots[2])dots[2].style.display="none";
- resetStage();setPage(0);
+ resetStage();setPage(0);spawnFall();
  window.scrollTo(0,0);
 }
 
+$("rsvpSend").addEventListener("click",function(){
+ var err=$("rsvpError"),name=$("rsvpName").value.trim(),
+     picked=document.querySelector('input[name="rsvpChoice"]:checked'),
+     dedication=$("rsvpDedication").value.trim();
+ err.textContent="";
+ if(!guestRsvpPhone)return;
+ if(!name){err.textContent="اكتب اسمك الأول.";$("rsvpName").focus();return}
+ if(!picked){err.textContent="اختار جاي ولا مش هقدر آجي.";return}
+ var o=occasion(),hosts=els.name1.value.trim();
+ if(o.twoNames&&els.name2.value.trim())hosts=joinedNames(state.occasion,hosts,els.name2.value.trim());
+ var lines=["أهلاً، أنا "+name,"بخصوص دعوة "+o.label+(hosts?" — "+hosts:"")];
+ var when=[fmtDate(),fmtTime()].filter(Boolean).join(" — ");
+ if(when)lines.push("الميعاد: "+when);
+ if(els.venue.value.trim())lines.push("المكان: "+els.venue.value.trim());
+ lines.push(picked.value==="yes"?"تأكيد الحضور: جاي إن شاء الله ✅":"تأكيد الحضور: مش هقدر آجي، ربنا يتمم بخير");
+ if(dedication)lines.push("رسالة إهداء: "+dedication);
+ window.open("https://wa.me/"+guestRsvpPhone+"?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+});
+function pad2(n){return String(n).padStart(2,"0")}
+function updateLiveCountdown(){
+ var ids=["cdDays","cdHours","cdMinutes","cdSeconds"];
+ if(!els.date.value){ids.forEach(function(id){$(id).textContent="--"});$("countdownState").textContent="";return}
+ var target=new Date(els.date.value+"T"+(els.time.value||"19:00")+":00"),diff=target-new Date();
+ if(diff<=0){ids.forEach(function(id){$(id).textContent="00"});$("countdownState").textContent="The day is here ✨";return}
+ var total=Math.floor(diff/1000),days=Math.floor(total/86400);
+ $("cdDays").textContent=pad2(days);
+ $("cdHours").textContent=pad2(Math.floor(total%86400/3600));
+ $("cdMinutes").textContent=pad2(Math.floor(total%3600/60));
+ $("cdSeconds").textContent=pad2(total%60);
+ $("countdownState").textContent="";
+}
+setInterval(updateLiveCountdown,1000);
+if("IntersectionObserver" in window&&!reduced){
+ var revealObserver=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");revealObserver.unobserve(e.target)}});
+ },{threshold:.14});
+ document.querySelectorAll(".reveal-section").forEach(function(el){revealObserver.observe(el)});
+}else document.querySelectorAll(".reveal-section").forEach(function(el){el.classList.add("in")});
+var fallTimer=null;
+function spawnFall(){
+ if(reduced)return;
+ var layer=$("fallLayer");layer.innerHTML="";clearTimeout(fallTimer);
+ var stars=state.occasion==="birthday"||state.occasion==="baby";
+ var count=window.innerWidth<520?20:28;
+ for(var i=0;i<count;i++){
+  var piece=document.createElement("span");
+  piece.className="fall-piece "+(stars?"star":("petal"+(i%4===0?" gold":"")));
+  if(stars)piece.textContent=state.occasion==="baby"&&i%5===0?"☾":"★";
+  piece.style.left=(2+Math.random()*94)+"%";
+  piece.style.setProperty("--drift",((Math.random()*130)-65)+"px");
+  piece.style.animationDuration=(4.6+Math.random()*3.2)+"s";
+  piece.style.animationDelay=(Math.random()*1.4)+"s";
+  piece.style.scale=(.72+Math.random()*.65).toFixed(2);
+  layer.appendChild(piece);
+ }
+ fallTimer=setTimeout(function(){layer.innerHTML=""},10000);
+}
+/* Names write themselves on the closed guest scene. Each step writes a
+   longer substring into the SAME text node (never one span per letter), so
+   Arabic letters stay connected/shaped and English script stays intact. */
+var typingTimer=null;
+function graphemes(t){
+ if(window.Intl&&Intl.Segmenter){try{return Array.from(new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(t),function(x){return x.segment})}catch(e){}}
+ return Array.from(t);
+}
+function finishTyping(){
+ clearTimeout(typingTimer);typingTimer=null;$("typingCursor").hidden=true;
+ var box=$("closedNames");
+ box.querySelector(".sync-name1").textContent=els.name1.value.trim()||"Your Name";
+ box.querySelector(".sync-name2").textContent=occasion().twoNames?els.name2.value.trim():"";
+ box.querySelector(".sync-amp").style.display=(occasion().twoNames&&els.name2.value.trim())?"":"none";
+}
+function typeClosedNames(){
+ if(!guestMode||reduced){finishTyping();return}
+ clearTimeout(typingTimer);
+ var box=$("closedNames"),n1=box.querySelector(".sync-name1"),amp=box.querySelector(".sync-amp"),n2=box.querySelector(".sync-name2"),cursor=$("typingCursor");
+ var first=els.name1.value.trim()||"Your Name",second=occasion().twoNames?els.name2.value.trim():"";
+ box.setAttribute("aria-label",second?joinedNames(state.occasion,first,second):first);
+ var parts=[{el:n1,chars:graphemes(first)}];
+ if(second)parts.push({el:n2,chars:graphemes(second)});
+ var total=parts.reduce(function(n,x){return n+x.chars.length},0);
+ var speed=Math.max(30,Math.min(72,1750/Math.max(1,total)));
+ var pi=0,ci=0;
+ typingTimer=setTimeout(function begin(){
+  n1.textContent="";n2.textContent="";amp.style.display="none";cursor.hidden=false;
+  (function step(){
+   if(pi>=parts.length){cursor.hidden=true;typingTimer=null;return}
+   if(pi===1&&ci===0&&second)amp.style.display="";
+   var part=parts[pi];ci++;
+   part.el.textContent=part.chars.slice(0,ci).join("");
+   if(ci>=part.chars.length){pi++;ci=0;typingTimer=setTimeout(step,speed*3.2);return}
+   typingTimer=setTimeout(step,part.chars[ci-1]===" "?speed*1.7:speed);
+  })();
+ },280);
+}
+["rsvpName","rsvpDedication"].forEach(function(id){$(id).addEventListener("input",function(){$("rsvpError").textContent=""})});
+document.querySelectorAll('input[name="rsvpChoice"]').forEach(function(el){el.addEventListener("change",function(){$("rsvpError").textContent=""})});
 function shareText(){
  var o=occasion(),names=els.name1.value.trim()||"…";
  if(o.twoNames&&els.name2.value.trim())names=joinedNames(state.occasion,names,els.name2.value.trim());
@@ -1249,10 +1515,11 @@ var qrTimer=null;
 function renderQR(){
  clearTimeout(qrTimer);
  qrTimer=setTimeout(function(){
-  var url=els.qr.value.trim(),ok=/^https?:\/\/.+/i.test(url);
+  var url=els.qr.value.trim(),ok=/^https?:\/\/.+/i.test(url)&&typeof QRCode==="function";
+  var wantsQr=/^https?:\/\/.+/i.test(url);
   $("qrBox").classList.toggle("show",ok);$("qrCap").style.display=ok?"":"none";$("qrMini").classList.toggle("show",ok);
   $("qrCode").innerHTML="";$("qrCodeMini").innerHTML="";
-  if(ok&&typeof QRCode!=="function"){loadLib("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js").then(function(){if(els.qr.value.trim()===url)renderQR()}).catch(function(){});return}
+  if(wantsQr&&typeof QRCode!=="function"){loadLib("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js").then(function(){if(els.qr.value.trim()===url)renderQR()}).catch(function(){});return}
   if(ok&&typeof QRCode==="function"){
    try{new QRCode($("qrCode"),{text:url,width:104,height:104,correctLevel:QRCode.CorrectLevel.M})}catch(e){}
    try{new QRCode($("qrCodeMini"),{text:url,width:72,height:72,correctLevel:QRCode.CorrectLevel.M})}catch(e){}
@@ -1267,6 +1534,8 @@ function render(){
  sync("sync-amp",nameConnector(state.occasion,els.name1.value,els.name2.value));
  var showAmp=!!(o.twoNames&&els.name2.value.trim());
  document.querySelectorAll(".sync-amp").forEach(function(n){n.style.display=showAmp?"":"none"});
+ var arabicNames=/[\u0600-\u06FF]/.test(els.name1.value+els.name2.value);
+ document.querySelectorAll(".closed-names,.flow-names").forEach(function(n){n.dir=arabicNames?"rtl":"ltr";n.classList.toggle("arabic-names",arabicNames)});
  sync("sync-rule-symbol",o.ornament.charAt(0));
  sync("sync-date",fmtDate());sync("sync-time",fmtTime());
  sync("sync-venue",els.venue.value.trim()||"The Venue");sync("sync-msg",els.msg.value.trim());
@@ -1276,6 +1545,7 @@ function render(){
  var n1=(els.name1.value.trim()||"H").charAt(0),n2=(els.name2.value.trim()||"").charAt(0);
  $("sealMono").textContent=n2?n1+" ♥ "+n2:n1+" ♥";
  els.wa.href="https://wa.me/?text="+encodeURIComponent(shareText());
+ renderMapButton();updateLiveCountdown();
  renderQR();
 }
 function buildOccasions(){
@@ -1387,6 +1657,8 @@ function fadeTo(target,ms,done){
 function setMusicUI(){
  $("musicBtn").classList.toggle("on",musicOn);
  $("musicBtn").setAttribute("aria-pressed",musicOn?"true":"false");
+ $("floatingMusic").classList.toggle("on",musicOn);
+ $("floatingMusic").setAttribute("aria-pressed",musicOn?"true":"false");
  var pv=$("musicPreview");if(pv)pv.textContent=musicOn?"إيقاف المعاينة":"معاينة الموسيقى";
 }
 function startMusic(){
@@ -1402,6 +1674,7 @@ function stopMusic(){
  fadeTo(0,900,function(){audio.pause()});
 }
 $("musicBtn").addEventListener("click",function(){musicOn?stopMusic():startMusic()});
+$("floatingMusic").addEventListener("click",function(){musicOn?stopMusic():startMusic()});
 $("musicPreview").addEventListener("click",function(){musicOn?stopMusic():startMusic()});
 $("musicReset").addEventListener("click",function(){
  customMusic=null;refreshMusicUI();
@@ -1476,17 +1749,17 @@ els.stage.addEventListener("touchend",function(e){
  if(Math.abs(dx)>48)stepPage(dx<0?1:-1);
  touchX=null;
 },{passive:true});
-function showFinal(){clearTimers();setPhase("final");setPage(0)}
+function showFinal(){clearTimers();setPhase("final");document.body.classList.add("opened");setPage(0)}
 function openInvitation(){
  if(state.phase==="opening"||state.phase==="reveal")return;
  if(state.phase==="final"){resetStage();later(openInvitation,420);return}
- setPhase("opening");
+ finishTyping();setPhase("opening");spawnFall();
  if(musicWanted)startMusic();
  if(reduced){later(showFinal,250);return}
- later(function(){setPhase("reveal")},2050);
- later(showFinal,4750);
+ later(function(){setPhase("reveal")},1650);
+ later(showFinal,3900);
 }
-function resetStage(){clearTimers();setPhase("closed");setPage(0)}
+function resetStage(){clearTimers();document.body.classList.remove("opened");$("fallLayer").innerHTML="";setPhase("closed");setPage(0);typeClosedNames()}
 $("sealBtn").addEventListener("click",openInvitation);
 $("closedLayer").addEventListener("click",function(e){if(e.target.id!=="sealBtn")openInvitation()});
 $("skipBtn").addEventListener("click",showFinal);
@@ -1511,6 +1784,7 @@ function selectDesign(id,scroll){
  els.stage.style.setProperty("--seal",d.seal);
  els.stage.style.setProperty("--seal2",d.seal2);
  els.stage.style.setProperty("--gate-img",'url("'+d.final+'")');
+ document.documentElement.style.setProperty("--guest-bg",'url("'+d.final+'")');
  $("stageBg").style.backgroundImage='url("'+d.bg+'")';
  $("stageFinalBg").style.backgroundImage='url("'+d.final+'")';
  $("gateA").style.backgroundImage='url("'+d.final+'")';
@@ -1536,6 +1810,7 @@ function selectDesign(id,scroll){
 
 /* ---------- actions ---------- */
 $("guestLinkBtn").addEventListener("click",function(){
+ if(els.phone.value.trim()&&!normalizeWhatsAppPhone(els.phone.value)){toast("رقم واتساب تأكيد الحضور مش سليم — راجعه أو سيبه فاضي");els.phone.focus();return}
  var link=guestLink(),fb=$("guestLinkFallback");
  if(!link){toast("الدعوة طويلة على لينك واحد — قصّر الرسالة أو اسم المكان شوية");return}
  var customNote=(customMusic&&customMusic.kind!=="library")?" — الموسيقى المرفوعة مش هتسافر، الضيف هيسمع موسيقى التصميم":"";

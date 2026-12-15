@@ -237,7 +237,7 @@ a{color:inherit}
 .page .rule{display:flex;align-items:center;gap:12px;width:58%;margin:20px auto;color:var(--accent)}
 .page .rule::before,.page .rule::after{content:"";flex:1;height:1px;background:currentColor;opacity:.75}
 .page .date-big{font-family:"Aref Ruqaa",serif;font-size:1.28rem;line-height:1.8}
-.page .venue{font-size:.98rem;opacity:.92;margin-top:5px;max-width:315px;line-height:1.9}
+.page .venue{font-size:.98rem;opacity:.92;margin-top:5px;max-width:340px;line-height:1.6}
 .page h3{font-family:"Aref Ruqaa",serif;font-size:1.7rem;margin:0 0 16px;color:var(--accent);line-height:1.6}
 .detail-list{width:min(350px,100%);display:grid;gap:11px}
 .detail-row{border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:rgba(8,2,5,.34);backdrop-filter:blur(7px);border-radius:16px;padding:12px 16px;font-family:"Tajawal",sans-serif;font-weight:700;font-size:.98rem}
@@ -616,13 +616,13 @@ a{color:inherit}
 .invite-card.light::before{background:linear-gradient(180deg,rgba(255,250,242,.14),transparent 32%,transparent 70%,rgba(90,45,35,.18))}
 .invite-card .frame{position:absolute;inset:17px;border:1px solid color-mix(in srgb,var(--accent) 78%,transparent);pointer-events:none;z-index:2}
 .invite-card .frame::after{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--accent) 42%,transparent)}
-.invite-card .inner{position:relative;z-index:3;height:100%;padding:42px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.invite-card .inner{position:relative;z-index:3;height:100%;padding:28px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .invite-card .occ-title{font-family:"Aref Ruqaa",serif;color:var(--accent)}
-.invite-card .intro{line-height:2;margin:12px 0 0;max-width:320px}
-.invite-card .names{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:2.35rem;line-height:1.68;margin-top:14px;text-shadow:0 4px 26px rgba(0,0,0,.45)}
+.invite-card .intro{line-height:1.6;margin:8px 0 0;max-width:320px}
+.invite-card .names{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:2rem;line-height:1.35;margin-top:8px;text-shadow:0 4px 26px rgba(0,0,0,.45)}
 .invite-card .names .amp{display:block;font-size:1rem;color:var(--accent);line-height:1.1}
 .invite-card .date{font-family:"Aref Ruqaa",serif;font-size:1.16rem;margin-top:14px}
-.invite-card .details{margin-top:6px;line-height:1.95}
+.invite-card .details{margin-top:4px;line-height:1.65}
 .invite-card .msg{font-style:italic;margin:13px 0 0;max-width:320px}
 .invite-card .qr-mini{display:none;margin-top:14px;background:#fff;padding:6px;border-radius:10px}
 .invite-card .qr-mini.show{display:block}
@@ -1592,43 +1592,46 @@ function rrPath(ctx,x,y,w,h,r){
 }
 function drawInvitationPNG(){
  var d=design(),o=occasion(),W=1080,H=1494;
+ var _eff=(typeof effectiveCouplePhotos==="function")?effectiveCouplePhotos():[];
+ var _photo=_eff.length?_eff[0].url:null;
  return Promise.all([
   document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve(),
-  new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=d.final})
+  new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){var j=new Image();j.onload=function(){res(j)};j.onerror=rej;j.src=d.final};i.src=_photo||d.final})
  ]).then(function(r){
-  var img=r[1],c=document.createElement("canvas");c.width=W;c.height=H;
+  var img=r[1],_ink=_photo?"#fff8ec":d.ink,_acc=_photo?"#f3e2c2":d.accent,c=document.createElement("canvas");c.width=W;c.height=H;
   var x=c.getContext("2d");
   var sc=Math.max(W/img.naturalWidth,H/img.naturalHeight),dw=img.naturalWidth*sc,dh=img.naturalHeight*sc;
   x.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);
   var g=x.createLinearGradient(0,0,0,H);
-  if(d.light){g.addColorStop(0,"rgba(255,250,242,.20)");g.addColorStop(.5,"rgba(255,250,242,.05)");g.addColorStop(1,"rgba(90,45,35,.22)")}
+  if(_photo){g.addColorStop(0,"rgba(5,1,3,.42)");g.addColorStop(.35,"rgba(5,1,3,.28)");g.addColorStop(1,"rgba(5,1,3,.88)")}
+  else if(d.light){g.addColorStop(0,"rgba(255,250,242,.20)");g.addColorStop(.5,"rgba(255,250,242,.05)");g.addColorStop(1,"rgba(90,45,35,.22)")}
   else{g.addColorStop(0,"rgba(5,1,3,.38)");g.addColorStop(.5,"rgba(5,1,3,.16)");g.addColorStop(1,"rgba(5,1,3,.52)")}
   x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.strokeStyle=d.accent;x.globalAlpha=.9;x.lineWidth=3;rrPath(x,42,42,W-84,H-84,26);x.stroke();
+  x.strokeStyle=_acc;x.globalAlpha=.9;x.lineWidth=3;rrPath(x,42,42,W-84,H-84,26);x.stroke();
   x.globalAlpha=.55;x.lineWidth=1.5;rrPath(x,58,58,W-116,H-116,20);x.stroke();x.globalAlpha=1;
   x.textAlign="center";x.textBaseline="middle";try{x.direction="rtl"}catch(e){}
-  if(!d.light){x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=18}
+  if(_photo||!d.light){x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=18}
   var blocks=[];
   function add(text,font,color,lh,gap,maxW,dir){
    if(!String(text||"").trim())return;
    x.font=font;blocks.push({lines:wrapLines(x,text,maxW||800),font:font,color:color,lh:lh,gap:gap||0,dir:dir||"rtl"});
   }
-  add(o.ornament,'54px "Amiri",serif',d.accent,66,6);
-  add(o.cardTitle,'700 52px "Cinzel",serif',d.accent,80,10,860,"ltr");
-  add(o.intro,'italic 38px Georgia,serif',d.ink,58,22,760,"ltr");
+  add(o.ornament,'54px "Amiri",serif',_acc,66,6);
+  add(o.cardTitle,'700 52px "Cinzel",serif',_acc,80,10,860,"ltr");
+  add(o.intro,'italic 38px Georgia,serif',_ink,58,22,760,"ltr");
   var _n1=els.name1.value.trim()||"Your Name",_n2=els.name2.value.trim();
-  function addName(t,gap){var en=isLatinName(t);add(t,en?'118px "Great Vibes",cursive':'700 92px "Aref Ruqaa","Amiri",serif',d.ink,en?132:140,gap,860,en?"ltr":"rtl")}
+  function addName(t,gap){var en=isLatinName(t);add(t,en?'118px "Great Vibes",cursive':'700 92px "Aref Ruqaa","Amiri",serif',_ink,en?132:140,gap,860,en?"ltr":"rtl")}
   addName(_n1,0);
   if(o.twoNames&&_n2){
    var _c=nameConnector(state.occasion,_n1,_n2),_en=_c==="&"||_c==="from";
-   add(_c,_en?'58px "Great Vibes",cursive':'700 42px "Aref Ruqaa","Amiri",serif',d.accent,56,0,800,_en?"ltr":"rtl");
+   add(_c,_en?'58px "Great Vibes",cursive':'700 42px "Aref Ruqaa","Amiri",serif',_acc,56,0,800,_en?"ltr":"rtl");
    addName(_n2,14);
   }
-  add(fmtDate(),'700 42px "Cinzel",serif',d.ink,68,4,880,"ltr");
-  add(fmtTime(),'38px Georgia,serif',d.ink,58,0,800,"ltr");
+  add(fmtDate(),'700 42px "Cinzel",serif',_ink,68,4,880,"ltr");
+  add(fmtTime(),'38px Georgia,serif',_ink,58,0,800,"ltr");
   var _ar=/[\u0600-\u06FF]/;
-  add(els.venue.value.trim(),_ar.test(els.venue.value)?'40px "Amiri",serif':'38px Georgia,serif',d.ink,58,16,780,_ar.test(els.venue.value)?"rtl":"ltr");
-  add(els.msg.value.trim(),_ar.test(els.msg.value)?'italic 37px "Amiri",serif':'italic 35px Georgia,serif',d.ink,54,0,740,_ar.test(els.msg.value)?"rtl":"ltr");
+  add(els.venue.value.trim(),_ar.test(els.venue.value)?'40px "Amiri",serif':'38px Georgia,serif',_ink,58,16,780,_ar.test(els.venue.value)?"rtl":"ltr");
+  add(els.msg.value.trim(),_ar.test(els.msg.value)?'italic 37px "Amiri",serif':'italic 35px Georgia,serif',_ink,54,0,740,_ar.test(els.msg.value)?"rtl":"ltr");
   var qrEl=$("qrMini").classList.contains("show")?($("qrCodeMini").querySelector("canvas")||$("qrCodeMini").querySelector("img")):null;
   var total=blocks.reduce(function(a,b){return a+b.lines.length*b.lh+b.gap},0)+(qrEl?190:0);
   var y=Math.max(120,(H-total)/2);
@@ -1731,8 +1734,8 @@ function wireDrop(zoneId,inputId,arr,done,msg){
 }
 wireDrop("coupleDropzone","coupleInput",couplePhotos,renderCouple,"اتضافت صوركم — شوفوها في صفحة «صورنا»");
 wireDrop("dropzone","photoInput",guestPhotos,renderGuest,"اتضافت صورك في معرض المعازيم");
-$("clearCouple").addEventListener("click",function(){couplePhotos.forEach(function(p){URL.revokeObjectURL(p.url)});couplePhotos=[];renderCouple();toast("اتمسحت صور صحاب المناسبة")});
-$("clearGallery").addEventListener("click",function(){guestPhotos.forEach(function(p){URL.revokeObjectURL(p.url)});guestPhotos=[];renderGuest();toast("اتمسحت صور المعازيم")});
+$("clearCouple").addEventListener("click",function(){couplePhotos.forEach(function(p){URL.revokeObjectURL(p.url)});couplePhotos.length=0;renderCouple();toast("اتمسحت صور صحاب المناسبة")});
+$("clearGallery").addEventListener("click",function(){guestPhotos.forEach(function(p){URL.revokeObjectURL(p.url)});guestPhotos.length=0;renderGuest();toast("اتمسحت صور المعازيم")});
 $("coupleBookAdd").addEventListener("click",function(){$("coupleInput").click()});
 
 ["input","change"].forEach(function(ev){

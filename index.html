@@ -459,8 +459,8 @@ a{color:inherit}
           <h3>مستنيينكم تنوّرونا</h3>
           <p class="msg sync-msg"></p>
           <div class="rule"><span class="sync-rule-symbol" aria-hidden="true">♥</span></div>
-          <p style="margin:0;max-width:340px">صوّروا أجمل لحظات اليوم وارفعوا صوركم في معرض المعازيم، عشان الفرحة تفضل متوثقة بصور كل الحبايب.</p>
-          <a class="btn btn-gold" href="#guestGallery" style="margin-top:20px">ارفع صورك من المناسبة</a>
+          <p id="finalGalleryText" style="margin:0;max-width:340px">صوّروا أجمل لحظات اليوم وارفعوا صوركم في معرض المعازيم، عشان الفرحة تفضل متوثقة بصور كل الحبايب.</p>
+          <a class="btn btn-gold" id="finalGalleryLink" href="#guestGallery" style="margin-top:20px">ارفع صورك من المناسبة</a>
         </article>
       </div>
 
@@ -472,6 +472,11 @@ a{color:inherit}
       </div>
       <audio id="musicAudio" loop preload="none"></audio>
     </div>
+  </div>
+  <div class="guest-bar" id="guestBar">
+    <p>اتعملت بـ <span dir="ltr">Habivite</span> ✨</p>
+    <a class="btn btn-gold" href="https://habivite.github.io/">اعمل دعوتك انت كمان</a>
+    <p class="guest-credit" id="guestMusicCredit"></p>
   </div>
 </section>
 
@@ -671,6 +676,23 @@ footer a{color:var(--gold)}
 .modal .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .toast{max-width:92vw;text-align:center;font-size:.92rem;position:fixed;z-index:70;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#fff8ec;color:#2a1608;border-radius:999px;padding:10px 20px;font-weight:800;box-shadow:var(--shadow);transition:.35s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* ---------- guest link / guest mode ---------- */
+.actions .span-all{grid-column:1/-1}
+.guest-link-note{grid-column:1/-1;margin:0;color:var(--muted);font-size:.86rem;text-align:center}
+.guest-link-fallback{grid-column:1/-1;width:100%;border:1.5px solid var(--gold);border-radius:13px;padding:11px 13px;background:rgba(5,1,3,.55);color:var(--ink);font-size:.85rem;direction:ltr;text-align:left}
+.guest-bar{display:none}
+body.guest .topnav nav,body.guest .quick-cta,body.guest .hero-copy,
+body.guest #designs,body.guest #editor,body.guest #navySuite,body.guest #guestGallery,
+body.guest #pricing,body.guest footer{display:none!important}
+body.guest .wrap{padding-bottom:26px}
+body.guest .hero{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:16px}
+body.guest .stage-shell{width:100%}
+body.guest .stage{height:min(820px,calc(100svh - 196px));min-height:540px}
+@media(max-width:940px){body.guest .stage{min-height:520px}}
+body.guest .guest-bar{order:3;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;padding:4px 0 8px}
+.guest-bar p{margin:0;font-family:"Aref Ruqaa",serif;font-size:1.08rem;color:#fff8ec}
+.guest-bar .guest-credit{font-family:"Tajawal",sans-serif;font-size:.78rem;color:var(--muted)}
+.guest-bar .guest-credit a{color:var(--gold)}
 </style>
 
 <section class="section" id="designs" aria-label="كل التصميمات">
@@ -695,14 +717,14 @@ footer a{color:var(--gold)}
       <section class="panel" aria-label="تفاصيل الدعوة">
         <div class="step-head"><span class="step-num">٢</span><h3>الأسماء والتفاصيل</h3></div>
         <div class="fields">
-          <div class="field"><label for="name1" id="name1Label">اسم العريس</label><input id="name1" type="text" value="أحمد سامي" autocomplete="off" /></div>
-          <div class="field" id="name2Field"><label for="name2" id="name2Label">اسم العروسة</label><input id="name2" type="text" value="حبيبة خالد" autocomplete="off" /></div>
+          <div class="field"><label for="name1" id="name1Label">اسم العريس</label><input id="name1" type="text" value="أحمد سامي" maxlength="60" autocomplete="off" /></div>
+          <div class="field" id="name2Field"><label for="name2" id="name2Label">اسم العروسة</label><input id="name2" type="text" value="حبيبة خالد" maxlength="60" autocomplete="off" /></div>
           <div class="field"><label for="dateInput">التاريخ</label><input id="dateInput" type="date" /></div>
           <div class="field"><label for="timeInput">الساعة</label><input id="timeInput" type="time" value="19:00" /></div>
-          <div class="field full"><label for="venueInput">المكان</label><input id="venueInput" type="text" value="قاعة الياسمين — كورنيش النيل، القاهرة" autocomplete="off" /></div>
-          <div class="field full"><label for="msgInput">رسالة لطيفة للضيوف <span class="hint">(اختياري)</span></label><textarea id="msgInput">حضوركم يسعدنا ويكمّل فرحتنا.. مستنيينكم تشاركونا أجمل ليلة في عمرنا</textarea></div>
+          <div class="field full"><label for="venueInput">المكان</label><input id="venueInput" type="text" value="قاعة الياسمين — كورنيش النيل، القاهرة" maxlength="120" autocomplete="off" /></div>
+          <div class="field full"><label for="msgInput">رسالة لطيفة للضيوف <span class="hint">(اختياري)</span></label><textarea id="msgInput" maxlength="300">حضوركم يسعدنا ويكمّل فرحتنا.. مستنيينكم تشاركونا أجمل ليلة في عمرنا</textarea></div>
           <div class="field"><label for="phoneInput">رقم تواصل للضيوف <span class="hint">(اختياري — بيظهر في نص الدعوة بس)</span></label><input id="phoneInput" type="tel" placeholder="01xxxxxxxxx" autocomplete="off" /></div>
-          <div class="field"><label for="qrInput">رابط المكان أو الدعوة <span class="hint">(بيظهر QR Code)</span></label><input id="qrInput" type="url" placeholder="https://maps.google.com/..." autocomplete="off" dir="ltr" style="text-align:left" /></div>
+          <div class="field"><label for="qrInput">رابط المكان أو الدعوة <span class="hint">(بيظهر QR Code)</span></label><input id="qrInput" type="url" maxlength="500" placeholder="https://maps.google.com/..." autocomplete="off" dir="ltr" style="text-align:left" /></div>
         </div>
       </section>
       <section class="panel" id="musicPanel" aria-label="تغيير الموسيقى">
@@ -760,6 +782,9 @@ footer a{color:var(--gold)}
         <div class="actions">
           <button class="btn btn-rose" id="downloadBtn" type="button">تحميل الدعوة صورة</button>
           <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">مشاركة واتساب</a>
+          <button class="btn btn-gold span-all" id="guestLinkBtn" type="button">نسخ لينك الدعوة للضيوف</button>
+          <p class="guest-link-note">اللينك يشيل النص والتصميم والموسيقى، الصور المرفوعة مش بتسافر فيه.</p>
+          <input class="guest-link-fallback" id="guestLinkFallback" type="text" readonly hidden aria-label="لينك الدعوة للضيوف" />
           <button class="btn btn-ghost" id="copyBtn" type="button">نسخ نص الدعوة</button>
           <button class="btn btn-ghost" id="randomBtn" type="button">مثال جاهز للتجربة</button>
         </div>
@@ -991,14 +1016,158 @@ function countdownText(){
  var days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000);
  return days>0?"باقي "+arDigits(days)+" يوم على الفرحة":"باقي "+arDigits(hours)+" ساعة على الفرحة";
 }
+
+/* ---------- guest link (?d=): invitation data travels in the URL, no server ----------
+   Versioned UTF-8 JSON -> base64url. Only text/design/library-music/https-QR travel:
+   never uploaded photos, uploaded or arbitrary-URL music, phone, package/price,
+   or any watermark flag. Decoded values are allowlist-validated and only ever
+   reach the page through textContent paths. */
+var GUEST_BASE="https://habivite.github.io/";
+var GUEST_MAX_PARAM=4096,GUEST_MAX_JSON=3072;
+var GUEST_CAPS={n1:60,n2:60,ven:120,msg:300,q:500};
+var LIBRARY_MUSIC={};
+DESIGNS.forEach(function(d){LIBRARY_MUSIC[d.music.replace(/^assets\//,"").replace(/\.mp3$/,"")]={src:d.music,label:d.musicLabel,track:d.track}});
+function cleanField(v,cap,multiline){
+ var t=String(v==null?"":v).replace(multiline?/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g:/[\u0000-\u001F\u007F]/g,"").trim();
+ return t.slice(0,cap);
+}
+function validHttpsUrl(v){
+ if(typeof v!=="string"||v.length>GUEST_CAPS.q)return null;
+ var t=v.trim();
+ if(!/^https:\/\/[^\s"'<>]+$/i.test(t))return null;
+ try{var u=new URL(t);if(u.protocol!=="https:"||!u.hostname)return null;return u.href}catch(e){return null}
+}
+function guestPayload(){
+ var o=occasion(),d=design();
+ var data={v:1,o:state.occasion,d:state.design};
+ var n1=cleanField(els.name1.value,GUEST_CAPS.n1);if(n1)data.n1=n1;
+ if(o.twoNames){var n2=cleanField(els.name2.value,GUEST_CAPS.n2);if(n2)data.n2=n2}
+ if(/^\d{4}-\d{2}-\d{2}$/.test(els.date.value))data.dt=els.date.value;
+ if(/^\d{2}:\d{2}$/.test(els.time.value))data.tm=els.time.value;
+ var ven=cleanField(els.venue.value,GUEST_CAPS.ven);if(ven)data.ven=ven;
+ var msg=cleanField(els.msg.value,GUEST_CAPS.msg,true);if(msg)data.msg=msg;
+ if(customMusic&&customMusic.kind==="library"&&customMusic.src!==d.music){
+  var mid=customMusic.src.replace(/^assets\//,"").replace(/\.mp3$/,"");
+  if(LIBRARY_MUSIC[mid])data.m=mid;
+ }
+ var q=validHttpsUrl(els.qr.value);if(q)data.q=q;
+ return data;
+}
+function b64urlEncode(str){
+ var bin;
+ if(window.TextEncoder){var bytes=new TextEncoder().encode(str);bin="";for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i])}
+ else bin=unescape(encodeURIComponent(str));
+ return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64urlDecode(param){
+ var b64=param.replace(/-/g,"+").replace(/_/g,"/");
+ while(b64.length%4)b64+="=";
+ var bin=atob(b64);
+ if(window.TextDecoder){
+  var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+ }
+ return decodeURIComponent(escape(bin));
+}
+function guestLink(){
+ try{
+  var json=JSON.stringify(guestPayload());
+  if(json.length>GUEST_MAX_JSON)return null;
+  var param=b64urlEncode(json);
+  if(param.length>GUEST_MAX_PARAM)return null;
+  return GUEST_BASE+"?d="+param;
+ }catch(e){return null}
+}
+function validGuestData(data){
+ if(!data||typeof data!=="object"||Array.isArray(data))return null;
+ var allowed={v:1,o:1,d:1,n1:1,n2:1,dt:1,tm:1,ven:1,msg:1,m:1,q:1};
+ for(var k in data)if(!allowed[k])return null;
+ if(data.v!==1)return null;
+ if(typeof data.o!=="string"||!OCCASIONS[data.o])return null;
+ if(typeof data.d!=="string")return null;
+ var d=null;for(var i=0;i<DESIGNS.length;i++)if(DESIGNS[i].id===data.d)d=DESIGNS[i];
+ if(!d||d.occ.indexOf(data.o)<0)return null;
+ var out={o:data.o,d:data.d};
+ var textKeys=["n1","n2","ven","msg"];
+ for(var j=0;j<textKeys.length;j++){
+  var key=textKeys[j];
+  if(data[key]!==undefined){
+   if(typeof data[key]!=="string"||data[key].length>GUEST_CAPS[key])return null;
+   out[key]=cleanField(data[key],GUEST_CAPS[key],key==="msg");
+  }
+ }
+ if(data.dt!==undefined){
+  if(typeof data.dt!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(data.dt))return null;
+  var dp=data.dt.split("-"),dt=new Date(Date.UTC(+dp[0],+dp[1]-1,+dp[2]));
+  if(dt.getUTCFullYear()!==+dp[0]||dt.getUTCMonth()!==+dp[1]-1||dt.getUTCDate()!==+dp[2])return null;
+  out.dt=data.dt;
+ }
+ if(data.tm!==undefined){
+  if(typeof data.tm!=="string"||!/^([01]\d|2[0-3]):[0-5]\d$/.test(data.tm))return null;
+  out.tm=data.tm;
+ }
+ if(data.m!==undefined){
+  if(typeof data.m!=="string"||!LIBRARY_MUSIC[data.m])return null;
+  out.m=data.m;
+ }
+ if(data.q!==undefined){
+  var q=validHttpsUrl(data.q);if(!q)return null;out.q=q;
+ }
+ return out;
+}
+function parseGuestParam(){
+ var param=null;
+ try{param=new URLSearchParams(window.location.search).get("d")}catch(e){return null}
+ if(param===null)return null;
+ if(!param||param.length>GUEST_MAX_PARAM||!/^[A-Za-z0-9_-]+$/.test(param))return {invalid:true};
+ try{
+  var json=b64urlDecode(param);
+  if(json.length>GUEST_MAX_JSON)return {invalid:true};
+  var data=validGuestData(JSON.parse(json));
+  return data?{data:data}:{invalid:true};
+ }catch(e){return {invalid:true}}
+}
+var guestMode=false;
+function enterGuestMode(data){
+ guestMode=true;
+ document.body.classList.add("guest");
+ state.occasion=data.o;
+ els.name1.value=data.n1||"";
+ els.name2.value=OCCASIONS[data.o].twoNames?(data.n2||""):"";
+ if(data.dt)els.date.value=data.dt;
+ if(data.tm)els.time.value=data.tm;
+ els.venue.value=data.ven||"";
+ els.msg.value=data.msg||"";
+ els.phone.value="";
+ els.qr.value=data.q||"";
+ buildOccasions();applyOccasion(false);applyOccasionShape();buildDesigns();
+ selectDesign(data.d,false);
+ if(data.m&&LIBRARY_MUSIC[data.m].src!==design().music){
+  var lib=LIBRARY_MUSIC[data.m];
+  customMusic={src:lib.src,label:lib.label,track:lib.track,kind:"library"};
+  refreshMusicUI();
+ }
+ $("guestMusicCredit").innerHTML=musicCreditHTML();
+ var names=els.name1.value.trim();
+ if(OCCASIONS[data.o].twoNames&&els.name2.value.trim())names+=" و "+els.name2.value.trim();
+ document.title=OCCASIONS[data.o].cardTitle+(names?" — "+names:"")+" | Habivite";
+ $("finalGalleryText").textContent="فرحتنا ما تكملش غير بحضوركم.. مستنيينكم تنوّرونا وتشاركونا أجمل لحظات اليوم.";
+ $("finalGalleryLink").style.display="none";
+ var dots=$("pageDots").querySelectorAll("button");
+ if(dots[2])dots[2].style.display="none";
+ resetStage();setPage(0);
+ window.scrollTo(0,0);
+}
+
 function shareText(){
  var o=occasion(),names=els.name1.value.trim()||"…";
  if(o.twoNames&&els.name2.value.trim())names+=" و "+els.name2.value.trim();
- var lines=[o.cardTitle,names,fmtDate()+(fmtTime()?" — "+fmtTime():""),"المكان: "+(els.venue.value.trim()||"")];
+ var lines=["افتح الدعوة وعيش المشهد من أول ضغطة ✨",o.cardTitle,names,fmtDate()+(fmtTime()?" — "+fmtTime():""),"المكان: "+(els.venue.value.trim()||"")];
  if(els.msg.value.trim())lines.push(els.msg.value.trim());
- if(els.qr.value.trim())lines.push(els.qr.value.trim());
  if(els.phone.value.trim())lines.push("للتواصل: "+els.phone.value.trim());
  if(!els.msg.value.trim())lines.push("مستنيينكم تشاركونا الفرحة");
+ var link=guestLink();if(link)lines.push(link);
  return lines.filter(function(l,i){return l&&lines.indexOf(l)===i}).join("\n");
 }
 function sync(cls,val){var n=document.querySelectorAll("."+cls);for(var i=0;i<n.length;i++)n[i].textContent=val}
@@ -1102,7 +1271,7 @@ function musicCreditHTML(){
  var m=currentMusic();
  if(customMusic&&customMusic.kind==="upload")return "الموسيقى الحالية: "+escHtml(m.label)+" — ملف من اختيارك";
  if(customMusic&&customMusic.kind==="url")return "الموسيقى الحالية: رابط صوت من اختيارك";
- return 'الموسيقى الحالية: '+m.track+' — من <a href="https://www.casper.tw/free-music/piano/" target="_blank" rel="noopener">casper.tw/free-music</a>';
+ return 'الموسيقى الحالية: '+escHtml(String(m.track).replace(/\s*\(bgm-[0-9]+\)\s*$/,""))+' — من <a href="https://www.casper.tw/free-music/piano/" target="_blank" rel="noopener">casper.tw/free-music</a>';
 }
 function refreshMusicUI(){
  var m=currentMusic();
@@ -1215,19 +1384,24 @@ for(var di=0;di<4;di++){(function(idx){
  var dot=document.createElement("button");dot.type="button";dot.setAttribute("aria-label","صفحة "+arDigits(idx+1));
  dot.addEventListener("click",function(){setPage(idx)});$("pageDots").appendChild(dot);
 })(di)}
-$("prevPage").addEventListener("click",function(){setPage(state.page-1)});
-$("nextPage").addEventListener("click",function(){setPage(state.page+1)});
+function stepPage(dir){
+ var list=guestMode?[0,1,3]:[0,1,2,3],i=list.indexOf(state.page);
+ if(i<0)i=0;
+ setPage(list[Math.max(0,Math.min(list.length-1,i+dir))]);
+}
+$("prevPage").addEventListener("click",function(){stepPage(-1)});
+$("nextPage").addEventListener("click",function(){stepPage(1)});
 els.stage.addEventListener("keydown",function(e){
  if(state.phase!=="final")return;
- if(e.key==="ArrowLeft")setPage(state.page+1);
- if(e.key==="ArrowRight")setPage(state.page-1);
+ if(e.key==="ArrowLeft")stepPage(1);
+ if(e.key==="ArrowRight")stepPage(-1);
 });
 var touchX=null;
 els.stage.addEventListener("touchstart",function(e){touchX=e.touches[0].clientX},{passive:true});
 els.stage.addEventListener("touchend",function(e){
  if(touchX===null||state.phase!=="final")return;
  var dx=e.changedTouches[0].clientX-touchX;
- if(Math.abs(dx)>48)setPage(state.page+(dx<0?1:-1));
+ if(Math.abs(dx)>48)stepPage(dx<0?1:-1);
  touchX=null;
 },{passive:true});
 function showFinal(){clearTimers();setPhase("final");setPage(0)}
@@ -1289,6 +1463,19 @@ function selectDesign(id,scroll){
 }
 
 /* ---------- actions ---------- */
+$("guestLinkBtn").addEventListener("click",function(){
+ var link=guestLink(),fb=$("guestLinkFallback");
+ if(!link){toast("الدعوة طويلة على لينك واحد — قصّر الرسالة أو اسم المكان شوية");return}
+ var customNote=(customMusic&&customMusic.kind!=="library")?" — الموسيقى المرفوعة مش هتسافر، الضيف هيسمع موسيقى التصميم":"";
+ function fallback(){
+  fb.value=link;fb.hidden=false;fb.focus();fb.select();
+  try{document.execCommand("copy")}catch(e){}
+  toast("انسخ اللينك من الخانة اللي ظهرت تحت الزرار"+customNote);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(link).then(function(){fb.hidden=true;toast("اتنسخ لينك الدعوة للضيوف ✅"+customNote)},fallback);
+ }else fallback();
+});
 $("copyBtn").addEventListener("click",function(){
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(shareText()).then(function(){toast("اتنسخ نص الدعوة")},function(){toast("النسخ مش متاح هنا")});
  else toast("النسخ مش متاح هنا");
@@ -1464,8 +1651,15 @@ $("coupleBookAdd").addEventListener("click",function(){$("coupleInput").click()}
  [els.name1,els.name2,els.date,els.time,els.venue,els.msg,els.phone,els.qr].forEach(function(el){el.addEventListener(ev,render)});
 });
 setInterval(render,60000);
-buildOccasions();applyOccasion(false);applyOccasionShape();buildDesigns();renderCouple();renderGuest();
-selectDesign("velvet",false);setMusicUI();setPage(0);
+renderCouple();renderGuest();
+var guestParam=parseGuestParam();
+if(guestParam&&guestParam.data){enterGuestMode(guestParam.data)}
+else{
+ buildOccasions();applyOccasion(false);applyOccasionShape();buildDesigns();
+ selectDesign("velvet",false);
+ if(guestParam&&guestParam.invalid)setTimeout(function(){toast("اللينك ده مش سليم، فتحنالك الصفحة الرئيسية")},600);
+}
+setMusicUI();setPage(0);
 })();
 </script>
 </body>

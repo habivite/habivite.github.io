@@ -68,7 +68,7 @@ a{color:inherit}
 .hero-copy h1 em{font-style:normal;color:var(--gold)}
 .hero-copy p{color:var(--muted);font-size:1.04rem;margin:14px 0 0;max-width:430px}
 .selected-box{margin-top:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,248,238,.09),rgba(255,248,238,.035));border-radius:var(--radius);padding:18px;backdrop-filter:blur(8px)}
-.selected-box .kicker{font-family:"Cinzel",serif;letter-spacing:.34em;font-size:.68rem;color:var(--gold);direction:ltr;text-align:right}
+.selected-box .kicker{font-weight:800;font-size:.82rem;color:var(--gold)}
 .selected-box h2{font-family:"Aref Ruqaa",serif;font-size:1.65rem;margin:4px 0 2px;line-height:1.5}
 .selected-box p{margin:0;font-size:.94rem}
 .selected-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
@@ -79,6 +79,9 @@ a{color:inherit}
 .rail button span{position:absolute;inset-inline:0;bottom:0;padding:16px 8px 6px;font-size:.76rem;font-weight:800;line-height:1.35;background:linear-gradient(transparent,rgba(8,2,5,.82))}
 .rail button.active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(227,197,140,.35),0 12px 26px rgba(0,0,0,.4)}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.quick-cta{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center;padding:4px 0 2px}
+.quick-cta p{margin:0;font-family:"Aref Ruqaa",serif;font-size:1.22rem;color:#fff8ec}
+.quick-cta .btn{padding:12px 24px}
 .btn{border:none;border-radius:999px;padding:12px 20px;font-size:.98rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .2s,filter .2s}
 .btn:hover{filter:brightness(1.07)}
 .btn:active{transform:scale(.98)}
@@ -90,6 +93,8 @@ a{color:inherit}
 @media(max-width:940px){
   .hero{display:flex;flex-direction:column;gap:18px;padding-top:14px}
   .stage-shell{order:1;width:100%}
+  .quick-cta{order:0;flex-direction:column;gap:9px}
+  .quick-cta p{font-size:1.12rem;line-height:1.6}
   .hero-copy{order:2;width:100%}
   .hero-copy h1{font-size:2rem;text-align:center}
   .hero-copy>p{text-align:center;margin-inline:auto}
@@ -118,7 +123,7 @@ a{color:inherit}
 .stage.light .stage-shade{background:radial-gradient(120% 70% at 50% 38%,transparent 48%,rgba(90,45,35,.22) 100%),linear-gradient(180deg,rgba(255,250,242,.16),transparent 26%,transparent 74%,rgba(90,45,35,.2))}
 .stage-grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("assets/image-02-186b88cee0.webp") center/cover no-repeat}
 .stage-top{position:absolute;z-index:30;top:0;inset-inline:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px}
-.stage-top .occ-label{font-family:"Cinzel",serif;letter-spacing:.3em;font-size:.66rem;text-transform:uppercase;opacity:.92;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.stage-top .occ-label{font-family:"Amiri",serif;font-size:1rem;opacity:.95;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .stage-tools{display:flex;gap:8px}
 .icon-btn{width:42px;height:42px;min-height:42px;border-radius:50%;border:1px solid rgba(255,248,238,.38);background:rgba(10,3,6,.38);color:#fff8ec;display:grid;place-items:center;backdrop-filter:blur(8px)}
 .stage.light .icon-btn{background:rgba(255,250,242,.5);color:#5b2731;border-color:rgba(91,39,49,.28)}
@@ -356,12 +361,17 @@ a{color:inherit}
 </header>
 
 <section class="hero" aria-label="تجربة الدعوة">
+  <div class="quick-cta">
+    <p>دعوة متحركة فخمة لمناسبتك — جرّبها بنفسك</p>
+    <button class="btn btn-gold" id="quickOpen" type="button">افتح التجربة</button>
+    <a class="btn btn-ghost" href="#editor">عدّل دعوتك</a>
+  </div>
   <div class="hero-copy">
     <div class="hero-brand" dir="ltr"><span class="brand-seal" aria-hidden="true">H</span><span class="brand-text"><span class="brand-wordmark">Habivite</span><span class="brand-tagline">Luxury Digital Invitations</span></span></div>
     <h1>دعوة تتفتح زي <em>مشهد من فيلم</em></h1>
     <p>كل مناسبة ليها شكل كارت وتصميمات خاصة بيها: قوس رومانسي للخطوبة، إطار ملكي للزفاف، قوس محراب لكتب الكتاب، تذكرة حفلة لعيد الميلاد، وسحابة ناعمة للسبوع. اختار المناسبة والتصميم، غيّر الموسيقى على ذوقك، وخلّي ضيوفك يعيشوا اللحظة من أول ضغطة.</p>
     <div class="selected-box">
-      <div class="kicker">SELECTED DESIGN</div>
+      <div class="kicker">التصميم المختار</div>
       <h2 id="selectedName">المخمل العنابي</h2>
       <p id="selectedDesc"></p>
       <div class="selected-meta"><span id="selectedShape"></span><span id="selectedMotion"></span><span id="selectedMusic"></span><span id="selectedTier"></span></div>
@@ -381,7 +391,7 @@ a{color:inherit}
       <div class="gate gate-a" id="gateA"></div><div class="gate gate-b" id="gateB"></div>
       <div class="bar bar-top"></div><div class="bar bar-bottom"></div>
       <div class="stage-top">
-        <span class="occ-label" id="stageOccLabel">You are invited</span>
+        <span class="occ-label" id="stageOccLabel">أنتم مدعوون</span>
         <div class="stage-tools">
           <button class="icon-btn" id="musicBtn" type="button" aria-label="تشغيل أو كتم الموسيقى" aria-pressed="false">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -393,7 +403,6 @@ a{color:inherit}
       </div>
 
       <div class="closed-layer" id="closedLayer">
-        <p class="tap-hint">Click the seal to open</p>
         <div class="envelope" id="envelope">
           <div class="env-back"></div>
           <div class="env-letter"><b><span class="sync-name1">أحمد سامي</span> و<span class="sync-name2">حبيبة خالد</span></b><span class="sync-occ">دعوة خطوبة</span><span class="sync-date">—</span></div>
@@ -499,12 +508,20 @@ a{color:inherit}
 .design-card{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;padding:0;background:rgba(0,0,0,.3);color:var(--ink);text-align:right;transition:transform .25s,border-color .25s,box-shadow .25s}
 .design-card:hover{transform:translateY(-3px)}
 .design-card.active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(227,197,140,.28),0 20px 44px rgba(0,0,0,.42)}
-.design-card .thumb{position:relative;height:190px;overflow:hidden}
-@media(max-width:540px){.design-card .thumb{height:150px}}
+.design-card .thumb{position:relative;aspect-ratio:3/4;overflow:hidden}
+.thumb-invite{position:absolute;z-index:1;inset:8% 14% 15%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12% 8% 8%;text-align:center;font-family:"Amiri",serif;border:1.5px solid var(--t-accent);border-radius:130px 130px 12px 12px;background:rgba(8,2,5,.38);box-shadow:inset 0 0 0 5px rgba(8,2,5,.14),0 18px 36px rgba(0,0,0,.35);color:var(--t-ink)}
+.thumb-invite.light{background:rgba(255,250,242,.58);box-shadow:inset 0 0 0 5px rgba(255,250,242,.2),0 18px 36px rgba(90,45,35,.22)}
+.thumb-invite .ti-orn{color:var(--t-accent);font-size:1.05rem;line-height:1.2}
+.thumb-invite .ti-occ{font-family:"Aref Ruqaa",serif;color:var(--t-accent);font-size:1.18rem;line-height:1.55}
+.thumb-invite .ti-names{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:1.55rem;line-height:1.65;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+.thumb-invite.light .ti-names{text-shadow:none}
+.thumb-invite .ti-names .amp{display:block;font-size:.78rem;color:var(--t-accent);line-height:1.1}
+.thumb-invite .ti-date{font-size:.86rem;line-height:1.6;opacity:.92}
+@media(max-width:540px){.thumb-invite{inset:7% 11% 16%}.thumb-invite .ti-names{font-size:1rem}.thumb-invite .ti-occ{font-size:.84rem}.thumb-invite .ti-date{font-size:.64rem}}
 .design-card .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
 .design-card:hover .thumb img{transform:scale(1.06)}
-.design-card .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,rgba(5,1,3,.72))}
-.design-card .thumb b{position:absolute;z-index:2;bottom:10px;inset-inline-start:13px;font-family:"Aref Ruqaa",serif;font-size:1.18rem;color:#fff8ec;text-shadow:0 3px 16px rgba(0,0,0,.7)}
+.design-card .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 78%,rgba(5,1,3,.78))}
+.design-card .thumb b{position:absolute;z-index:2;bottom:8px;inset-inline-start:18px;font-family:"Aref Ruqaa",serif;font-size:1.05rem;padding-inline:4px;color:#fff8ec;text-shadow:0 3px 16px rgba(0,0,0,.7)}
 .design-card .meta{padding:12px 14px 14px}
 .design-card .meta p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.65;min-height:2.9em}
 .design-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -981,7 +998,8 @@ function shareText(){
  if(els.msg.value.trim())lines.push(els.msg.value.trim());
  if(els.qr.value.trim())lines.push(els.qr.value.trim());
  if(els.phone.value.trim())lines.push("للتواصل: "+els.phone.value.trim());
- lines.push("مستنيينكم تشاركونا الفرحة");return lines.join("\n");
+ if(!els.msg.value.trim())lines.push("مستنيينكم تشاركونا الفرحة");
+ return lines.filter(function(l,i){return l&&lines.indexOf(l)===i}).join("\n");
 }
 function sync(cls,val){var n=document.querySelectorAll("."+cls);for(var i=0;i<n.length;i++)n[i].textContent=val}
 var _libCache={};
@@ -1026,7 +1044,7 @@ function buildOccasions(){
   b.type="button";b.className="occ"+(state.occasion===key?" active":"");b.setAttribute("aria-pressed",state.occasion===key?"true":"false");
   b.innerHTML=ICONS[o.icon]+"<span>"+o.label+"</span><span class=\"occ-shape\">"+o.shapeLabel+"</span>";
   b.addEventListener("click",function(){
-   state.occasion=key;applyOccasion(true);buildOccasions();applyOccasionShape();
+   state.occasion=key;applyOccasion(false);buildOccasions();applyOccasionShape();
    var list=designsForOccasion(),keep=list.some(function(d){return d.id===state.design});
    selectDesign(keep?state.design:list[0].id,false);
    toast("مناسبة "+o.label+" — شكل الكارت: "+o.shapeLabel);
@@ -1055,7 +1073,12 @@ function buildDesigns(){
   card.setAttribute("aria-pressed",state.design===d.id?"true":"false");
   var thumb=document.createElement("div");thumb.className="thumb";
   var timg=document.createElement("img");timg.src=d.final.replace(/\.webp$/,"-thumb.webp");timg.alt="تصميم "+d.name;timg.loading="lazy";timg.decoding="async";timg.fetchPriority="low";
-  var tb=document.createElement("b");tb.textContent=d.name;thumb.appendChild(timg);thumb.appendChild(tb);
+  var tb=document.createElement("b");tb.textContent=d.name;thumb.appendChild(timg);
+  var ti=document.createElement("span");ti.className="thumb-invite"+(d.light?" light":"");
+  ti.style.setProperty("--t-accent",d.accent);ti.style.setProperty("--t-ink",d.ink);
+  ti.innerHTML='<span class="ti-orn" aria-hidden="true"></span><span class="ti-occ sync-occ"></span><span class="ti-names"><span class="sync-name1"></span><span class="amp sync-amp"></span><span class="sync-name2"></span></span><span class="ti-date sync-date"></span>';
+  ti.querySelector(".ti-orn").textContent=occasion().ornament;
+  thumb.appendChild(ti);thumb.appendChild(tb);
   var meta=document.createElement("div");meta.className="meta";
   var p=document.createElement("p");p.textContent=d.desc;meta.appendChild(p);
   var tags=document.createElement("div");tags.className="design-tags";
@@ -1098,8 +1121,7 @@ function buildTracks(){
   b.className="track-btn"+((!customMusic||customMusic.kind==="library")&&m.src===d.music?" active":"");
   b.setAttribute("aria-pressed",b.className.indexOf("active")>=0?"true":"false");
   var t=document.createElement("b");t.textContent=d.musicLabel;
-  var sub=document.createElement("span");sub.textContent=d.track;
-  b.appendChild(t);b.appendChild(sub);
+  b.appendChild(t);
   b.addEventListener("click",function(){
    setCustomMusic({src:d.music,label:d.musicLabel,track:d.track,kind:"library"},true);
   });
@@ -1223,10 +1245,12 @@ $("sealBtn").addEventListener("click",openInvitation);
 $("closedLayer").addEventListener("click",function(e){if(e.target.id!=="sealBtn")openInvitation()});
 $("skipBtn").addEventListener("click",showFinal);
 $("replayBtn").addEventListener("click",function(){resetStage();later(openInvitation,380)});
-$("heroOpen").addEventListener("click",function(){
+function openFromCta(){
  els.stage.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
  later(openInvitation,reduced?50:520);
-});
+}
+$("heroOpen").addEventListener("click",openFromCta);
+$("quickOpen").addEventListener("click",openFromCta);
 
 function selectDesign(id,scroll){
  state.design=id;var d=design();
@@ -1295,16 +1319,87 @@ $("payChoose").addEventListener("click",function(){
 payModal.addEventListener("click",function(e){if(e.target===payModal)payModal.classList.remove("open")});
 imgModal.addEventListener("click",function(e){if(e.target===imgModal)imgModal.classList.remove("open")});
 $("imgClose").addEventListener("click",function(){imgModal.classList.remove("open")});
+function wrapLines(ctx,text,maxW){
+ var words=String(text||"").trim().split(/\s+/).filter(Boolean),lines=[],cur="";
+ words.forEach(function(w){
+  var t=cur?cur+" "+w:w;
+  if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t;
+ });
+ if(cur)lines.push(cur);return lines;
+}
+function rrPath(ctx,x,y,w,h,r){
+ ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+ ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function drawInvitationPNG(){
+ var d=design(),o=occasion(),W=1080,H=1494;
+ return Promise.all([
+  document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve(),
+  new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=d.final})
+ ]).then(function(r){
+  var img=r[1],c=document.createElement("canvas");c.width=W;c.height=H;
+  var x=c.getContext("2d");
+  var sc=Math.max(W/img.naturalWidth,H/img.naturalHeight),dw=img.naturalWidth*sc,dh=img.naturalHeight*sc;
+  x.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);
+  var g=x.createLinearGradient(0,0,0,H);
+  if(d.light){g.addColorStop(0,"rgba(255,250,242,.20)");g.addColorStop(.5,"rgba(255,250,242,.05)");g.addColorStop(1,"rgba(90,45,35,.22)")}
+  else{g.addColorStop(0,"rgba(5,1,3,.38)");g.addColorStop(.5,"rgba(5,1,3,.16)");g.addColorStop(1,"rgba(5,1,3,.52)")}
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle=d.accent;x.globalAlpha=.9;x.lineWidth=3;rrPath(x,42,42,W-84,H-84,26);x.stroke();
+  x.globalAlpha=.55;x.lineWidth=1.5;rrPath(x,58,58,W-116,H-116,20);x.stroke();x.globalAlpha=1;
+  x.textAlign="center";x.textBaseline="middle";try{x.direction="rtl"}catch(e){}
+  if(!d.light){x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=18}
+  var blocks=[];
+  function add(text,font,color,lh,gap,maxW){
+   if(!String(text||"").trim())return;
+   x.font=font;blocks.push({lines:wrapLines(x,text,maxW||800),font:font,color:color,lh:lh,gap:gap||0});
+  }
+  add(o.ornament,'54px "Amiri",serif',d.accent,66,6);
+  add(o.cardTitle,'700 58px "Aref Ruqaa","Amiri",serif',d.accent,88,10);
+  add(o.intro,'40px "Amiri",serif',d.ink,68,22,760);
+  add(els.name1.value.trim()||"الاسم الأول",'700 92px "Aref Ruqaa","Amiri",serif',d.ink,140,0,860);
+  if(o.twoNames&&els.name2.value.trim()){
+   add(state.occasion==="baby"?"من":"و",'700 42px "Aref Ruqaa","Amiri",serif',d.accent,56,0);
+   add(els.name2.value.trim(),'700 92px "Aref Ruqaa","Amiri",serif',d.ink,140,14,860);
+  }
+  add(fmtDate(),'700 46px "Aref Ruqaa","Amiri",serif',d.ink,76,4,840);
+  add(fmtTime(),'40px "Amiri",serif',d.ink,64,0);
+  add(els.venue.value.trim(),'40px "Amiri",serif',d.ink,64,16,780);
+  add(els.msg.value.trim(),'italic 37px "Amiri",serif',d.ink,62,0,740);
+  var qrEl=$("qrMini").classList.contains("show")?($("qrCodeMini").querySelector("canvas")||$("qrCodeMini").querySelector("img")):null;
+  var total=blocks.reduce(function(a,b){return a+b.lines.length*b.lh+b.gap},0)+(qrEl?190:0);
+  var y=Math.max(120,(H-total)/2);
+  blocks.forEach(function(b){
+   x.font=b.font;x.fillStyle=b.color;
+   b.lines.forEach(function(l){x.fillText(l,W/2,y+b.lh/2);y+=b.lh});
+   y+=b.gap;
+  });
+  if(qrEl){
+   x.shadowBlur=0;x.fillStyle="#ffffff";rrPath(x,W/2-86,y+14,172,172,18);x.fill();
+   try{x.drawImage(qrEl,W/2-72,y+28,144,144)}catch(e){}
+  }
+  if(els.card.classList.contains("has-wm")){
+   x.save();x.translate(W/2,H/2);x.rotate(-.52);x.shadowBlur=0;
+   x.font='700 44px "Tajawal",sans-serif';x.fillStyle=d.light?"rgba(90,45,35,.20)":"rgba(255,248,236,.20)";
+   x.fillText("Habivite • معاينة مجانية • Habivite • معاينة مجانية",0,0);x.restore();
+  }
+  return new Promise(function(res,rej){
+   if(c.toBlob)c.toBlob(function(b){b?res(b):rej(new Error("png"))},"image/png");
+   else rej(new Error("png"));
+  });
+ });
+}
 els.download.addEventListener("click",function(){
  var btn=els.download;btn.disabled=true;btn.textContent="بنجهّز الصورة…";
- loadLib("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js").then(function(){return html2canvas(els.card,{scale:2.5,backgroundColor:null,useCORS:true}).then(function(canvas){
-  var url=canvas.toDataURL("image/png");
+ drawInvitationPNG().then(function(blob){
+  if(window._habivitePngUrl)URL.revokeObjectURL(window._habivitePngUrl);
+  var url=URL.createObjectURL(blob);window._habivitePngUrl=url;
   $("finalImg").src=url;var dl=$("imgDownload");dl.href=url;
   dl.setAttribute("download","Habivite-دعوة-"+occasion().label+".png");
   imgModal.classList.add("open");
  }).catch(function(){toast("حصلت مشكلة في تجهيز الصورة")}).finally(function(){
   btn.disabled=false;btn.textContent="تحميل الدعوة صورة";
- })}).catch(function(){btn.disabled=false;btn.textContent="تحميل الدعوة صورة";toast("التحميل مش متاح دلوقتي")});
+ });
 });
 
 /* ---------- photos ---------- */

@@ -349,6 +349,13 @@ a{color:inherit}
   .stage-bg,.seal::after{animation:none!important}
   .closed-layer,.reveal-layer,.reveal-card,.pages,.page,.env-flap,.env-letter,.envelope,.gate,.bar{transition:none!important;animation:none!important}
 }
+
+/* English invitation names: Great Vibes is already loaded by the page */
+.latin-name{font-family:"Great Vibes",cursive!important;font-weight:400!important;direction:ltr;unicode-bidi:isolate;letter-spacing:.02em}
+.names .latin-name,.reveal-names .latin-name{font-size:1.18em;line-height:1.35}
+.env-letter .latin-name{font-size:1.35em}
+.ti-names .latin-name{font-size:1.2em}
+.sync-amp.latin-amp{font-family:"Great Vibes",cursive;direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -405,9 +412,9 @@ a{color:inherit}
       <div class="closed-layer" id="closedLayer">
         <div class="envelope" id="envelope">
           <div class="env-back"></div>
-          <div class="env-letter"><b><span class="sync-name1">أحمد سامي</span> و<span class="sync-name2">حبيبة خالد</span></b><span class="sync-occ">دعوة خطوبة</span><span class="sync-date">—</span></div>
+          <div class="env-letter"><b><span class="sync-name1">Ahmed Sami</span> <span class="sync-amp">&amp;</span> <span class="sync-name2">Habiba Khaled</span></b><span class="sync-occ">دعوة خطوبة</span><span class="sync-date">—</span></div>
           <div class="env-pocket"></div><div class="env-flap"></div>
-          <button class="seal" id="sealBtn" type="button" aria-label="اضغط على ختم الشمع لفتح الدعوة"><span id="sealMono">أ ♥ ح</span></button>
+          <button class="seal" id="sealBtn" type="button" aria-label="اضغط على ختم الشمع لفتح الدعوة"><span id="sealMono">A ♥ H</span></button>
         </div>
         <p class="tap-hint ar">اضغط على ختم الشمع لفتح الدعوة</p>
         <p class="stage-brand" dir="ltr">Habivite</p>
@@ -419,7 +426,7 @@ a{color:inherit}
             <svg viewBox="0 0 24 22" aria-hidden="true"><path id="revealHeartPath" d="M12 21C6 16.5 2 13 2 8.9 2 5.9 4.4 3.5 7.4 3.5c1.9 0 3.6 1 4.6 2.5 1-1.5 2.7-2.5 4.6-2.5 3 0 5.4 2.4 5.4 5.4C22 13 18 16.5 12 21Z" fill="#3d0a17"/></svg>
             <span class="sync-occ">دعوة خطوبة</span>
           </div>
-          <div class="reveal-names"><span class="sync-name1">أحمد سامي</span><span class="amp">و</span><span class="sync-name2">حبيبة خالد</span></div>
+          <div class="reveal-names"><span class="sync-name1">Ahmed Sami</span><span class="amp sync-amp">&amp;</span><span class="sync-name2">Habiba Khaled</span></div>
           <div class="reveal-date sync-date">—</div>
         </div>
       </div>
@@ -430,7 +437,7 @@ a{color:inherit}
           <div class="occ-title sync-occ">دعوة خطوبة</div>
           <div class="cover-photo" id="coverPhoto"><img id="coverPhotoImg" alt="صورة صحاب المناسبة" /></div>
           <p class="intro sync-intro"></p>
-          <div class="names"><span class="sync-name1">أحمد سامي</span><span class="amp sync-amp">و</span><span class="sync-name2">حبيبة خالد</span></div>
+          <div class="names"><span class="sync-name1">Ahmed Sami</span><span class="amp sync-amp">&amp;</span><span class="sync-name2">Habiba Khaled</span></div>
           <div class="rule"><span class="sync-rule-symbol" aria-hidden="true">♥</span></div>
           <div class="date-big sync-date">—</div>
           <div class="venue"><span class="sync-time"></span> · <span class="sync-venue"></span></div>
@@ -448,7 +455,7 @@ a{color:inherit}
         </article>
         <article class="page after" data-page="2">
           <h3>صورنا</h3>
-          <p style="margin:0 0 16px"><span class="sync-name1"></span> و<span class="sync-name2"></span></p>
+          <p style="margin:0 0 16px"><span class="sync-name1"></span> <span class="sync-amp">&amp;</span> <span class="sync-name2"></span></p>
           <div class="photo-grid" id="coupleBookGrid" style="display:none"></div>
           <div class="photo-empty" id="coupleBookEmpty">
             <p style="margin:0 0 14px">ضيفوا صور الخطوبة أو السيشن، وهتظهر هنا جوّه الدعوة نفسها.</p>
@@ -717,8 +724,8 @@ body.guest .guest-bar{order:3;display:flex;flex-direction:column;align-items:cen
       <section class="panel" aria-label="تفاصيل الدعوة">
         <div class="step-head"><span class="step-num">٢</span><h3>الأسماء والتفاصيل</h3></div>
         <div class="fields">
-          <div class="field"><label for="name1" id="name1Label">اسم العريس</label><input id="name1" type="text" value="أحمد سامي" maxlength="60" autocomplete="off" /></div>
-          <div class="field" id="name2Field"><label for="name2" id="name2Label">اسم العروسة</label><input id="name2" type="text" value="حبيبة خالد" maxlength="60" autocomplete="off" /></div>
+          <div class="field"><label for="name1" id="name1Label">اسم العريس (بالإنجليزي)</label><input id="name1" type="text" dir="auto" value="Ahmed Sami" maxlength="60" autocomplete="off" /></div>
+          <div class="field" id="name2Field"><label for="name2" id="name2Label">اسم العروسة (بالإنجليزي)</label><input id="name2" type="text" dir="auto" value="Habiba Khaled" maxlength="60" autocomplete="off" /></div>
           <div class="field"><label for="dateInput">التاريخ</label><input id="dateInput" type="date" /></div>
           <div class="field"><label for="timeInput">الساعة</label><input id="timeInput" type="time" value="19:00" /></div>
           <div class="field full"><label for="venueInput">المكان</label><input id="venueInput" type="text" value="قاعة الياسمين — كورنيش النيل، القاهرة" maxlength="120" autocomplete="off" /></div>
@@ -771,7 +778,7 @@ body.guest .guest-bar{order:3;display:flex;flex-direction:column;align-items:cen
             <div class="occ-ornament" id="cardOrnament" aria-hidden="true">♥</div>
             <div class="occ-title sync-occ">دعوة خطوبة</div>
             <p class="intro sync-intro"></p>
-            <div class="names"><span class="sync-name1"></span><span class="amp sync-amp">و</span><span class="sync-name2"></span></div>
+            <div class="names"><span class="sync-name1"></span><span class="amp sync-amp">&amp;</span><span class="sync-name2"></span></div>
             <div class="date sync-date">—</div>
             <div class="details"><span class="sync-time"></span><br /><span class="sync-venue"></span></div>
             <p class="msg sync-msg"></p>
@@ -798,12 +805,12 @@ body.guest .guest-bar{order:3;display:flex;flex-direction:column;align-items:cen
 <section class="section suite" id="navySuite" aria-label="طقم الكحلي الملكي الكامل">
   <div class="section-head"><h2>طقم «الكحلي الملكي» الكامل</h2><p>قطع مطبوعة بنفس الهوية، بتتحدث تلقائيًا بأسمائكم وتاريخكم ومكانكم.</p></div>
   <div class="suite-grid">
-    <div class="suite-card"><span class="kind">SAVE THE DATE</span><span class="title">احفظوا التاريخ</span><span class="line"><span class="sync-name1"></span> و<span class="sync-name2"></span></span><span class="goldnum sync-datenum">—</span></div>
+    <div class="suite-card"><span class="kind">SAVE THE DATE</span><span class="title">احفظوا التاريخ</span><span class="line"><span class="sync-name1"></span> <span class="sync-amp">&amp;</span> <span class="sync-name2"></span></span><span class="goldnum sync-datenum">—</span></div>
     <div class="suite-card"><span class="kind">DETAILS</span><span class="title">التفاصيل</span><span class="line sync-date">—</span><span class="line"><span class="sync-time"></span><br /><span class="sync-venue"></span></span></div>
     <div class="suite-card"><span class="kind">MENU</span><span class="title">قائمة الطعام</span><span class="line">مقبلات فاخرة<br />الطبق الرئيسي<br />حلويات شرقية وغربية<br />مشروبات ساخنة وباردة</span></div>
     <div class="suite-card white"><span class="kind">REPLY CARD</span><span class="title">بطاقة الرد المطبوعة</span><span class="line">يسعدنا حضوركم — فضلًا أكّدوا قبل أسبوع من الحفل</span><span class="line">بطاقة تصميم تُرفق مع الدعوة المطبوعة</span></div>
     <div class="suite-card"><span class="kind">WISHING WELL</span><span class="title">صندوق الأمنيات</span><span class="line">حضوركم هو أجمل هدية، ومن أراد الإهداء فصندوق الأمنيات بانتظاركم عند المدخل</span></div>
-    <div class="suite-card"><span class="kind">THANK YOU</span><span class="script">Thank you</span><span class="title">شكرًا لحضوركم</span><span class="line"><span class="sync-name1"></span> و<span class="sync-name2"></span><br />فرحتنا كملت بيكم</span></div>
+    <div class="suite-card"><span class="kind">THANK YOU</span><span class="script">Thank you</span><span class="title">شكرًا لحضوركم</span><span class="line"><span class="sync-name1"></span> <span class="sync-amp">&amp;</span> <span class="sync-name2"></span><br />فرحتنا كملت بيكم</span></div>
     <div class="suite-card"><span class="kind">PLACE CARD</span><span class="script">Guest</span><span class="title">بطاقة مكان الضيف</span><span class="line">اسم الضيف بخط انسيابي رقيق على بطاقة كحلية بحرف ذهبي</span></div>
     <div class="suite-card"><span class="kind">TABLE</span><span class="bignum">1</span><span class="title">رقم الطاولة</span><span class="line">رقم ذهبي كبير على خلفية كحلية — من ١ حتى ٢٠</span></div>
   </div>
@@ -933,11 +940,11 @@ var ICONS={
  pen:'<svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>'
 };
 var OCCASIONS={
- engagement:{label:"خطوبة",shapeLabel:"قوس رومانسي وقلب",ornament:"♥",designsTitle:"تصميمات الخطوبة",icon:"rings",cardTitle:"دعوة خطوبة",name1Label:"اسم العريس",name2Label:"اسم العروسة",twoNames:true,intro:"بكل الحب والفرحة، يتشرفان بدعوتكم لحضور حفل خطوبتهما",sampleMsg:"حضوركم يسعدنا ويكمّل فرحتنا.. مستنيينكم تشاركونا أجمل ليلة في عمرنا",samples:[{n1:"أحمد سامي",n2:"حبيبة خالد",venue:"قاعة الياسمين — كورنيش النيل، القاهرة"},{n1:"يوسف عادل",n2:"مريم طارق",venue:"نادي الشمس — مصر الجديدة، القاهرة"}]},
- wedding:{label:"زواج",shapeLabel:"إطار ملكي مزدوج",ornament:"❦ ❦ ❦",designsTitle:"تصميمات الزفاف",icon:"heart",cardTitle:"دعوة زفاف",name1Label:"اسم العريس",name2Label:"اسم العروسة",twoNames:true,intro:"وعلى بركة الله، يتشرفان بدعوتكم لحضور حفل زفافهما",sampleMsg:"ليلة العمر ما تكملش غير بيكم.. شرفونا وشاركونا الفرحة",samples:[{n1:"كريم وليد",n2:"نورهان أشرف",venue:"قاعة ليلتي — طريق الإسكندرية الصحراوي"},{n1:"عمر فاروق",n2:"سلمى رضوان",venue:"فندق النيل — الزمالك، القاهرة"}]},
- katb:{label:"كتب كتاب",shapeLabel:"قوس محراب إسلامي",ornament:"☪",designsTitle:"تصميمات كتب الكتاب",icon:"pen",cardTitle:"دعوة كتب كتاب",name1Label:"اسم العريس",name2Label:"اسم العروسة",twoNames:true,intro:"بسم الله نبدأ أجمل حكاية.. يتشرفان بدعوتكم لحضور عقد قرانهما وكتب الكتاب",sampleMsg:"باركولنا وشاركونا فرحة كتب الكتاب.. دعواتكم وحضوركم أغلى هدية",samples:[{n1:"أحمد سامي",n2:"حبيبة خالد",venue:"مسجد الحامدية الشاذلية — المهندسين، الجيزة"},{n1:"يوسف عادل",n2:"مريم طارق",venue:"دار مناسبات النصر — مدينة نصر، القاهرة"}]},
- birthday:{label:"عيد ميلاد",shapeLabel:"تذكرة حفلة وبالونات",ornament:"★",designsTitle:"تصميمات عيد الميلاد",icon:"cake",cardTitle:"دعوة عيد ميلاد",name1Label:"اسم صاحب/صاحبة العيد ميلاد",name2Label:"",twoNames:false,intro:"سنة حلوة يا جميل.. ندعوكم للاحتفال بعيد ميلاد",sampleMsg:"تورتة وشموع وضحك للصبح.. وجودكم هو أحلى هدية",samples:[{n1:"ليان محمد",n2:"",venue:"كافيه روز — المعادي، القاهرة"},{n1:"آدم حسام",n2:"",venue:"البيت — مدينة نصر، القاهرة"}]},
- baby:{label:"سبوع",shapeLabel:"سحابة وهلال ونجوم",ornament:"☾",designsTitle:"تصميمات السبوع",icon:"baby",cardTitle:"دعوة سبوع",name1Label:"اسم المولود/المولودة",name2Label:"اسما الوالدين (اختياري)",twoNames:true,intro:"بفضل الله رزقنا بمولودنا الغالي، ونتشرف بدعوتكم لحضور السبوع",sampleMsg:"نورت الدنيا بقدومه.. شاركونا فرحة السبوع والحلاوة علينا",samples:[{n1:"زيد أحمد سامي",n2:"أحمد وحبيبة",venue:"البيت — حلوان، القاهرة"},{n1:"تاليا كريم وليد",n2:"كريم ونورهان",venue:"قاعة الطفل السعيد — الجيزة"}]}
+ engagement:{label:"خطوبة",shapeLabel:"قوس رومانسي وقلب",ornament:"♥",designsTitle:"تصميمات الخطوبة",icon:"rings",cardTitle:"دعوة خطوبة",name1Label:"اسم العريس (بالإنجليزي)",name2Label:"اسم العروسة (بالإنجليزي)",twoNames:true,intro:"بكل الحب والفرحة، يتشرفان بدعوتكم لحضور حفل خطوبتهما",sampleMsg:"حضوركم يسعدنا ويكمّل فرحتنا.. مستنيينكم تشاركونا أجمل ليلة في عمرنا",samples:[{n1:"Ahmed Sami",n2:"Habiba Khaled",venue:"قاعة الياسمين — كورنيش النيل، القاهرة"},{n1:"Youssef Adel",n2:"Mariam Tarek",venue:"نادي الشمس — مصر الجديدة، القاهرة"}]},
+ wedding:{label:"زواج",shapeLabel:"إطار ملكي مزدوج",ornament:"❦ ❦ ❦",designsTitle:"تصميمات الزفاف",icon:"heart",cardTitle:"دعوة زفاف",name1Label:"اسم العريس (بالإنجليزي)",name2Label:"اسم العروسة (بالإنجليزي)",twoNames:true,intro:"وعلى بركة الله، يتشرفان بدعوتكم لحضور حفل زفافهما",sampleMsg:"ليلة العمر ما تكملش غير بيكم.. شرفونا وشاركونا الفرحة",samples:[{n1:"Karim Walid",n2:"Nourhan Ashraf",venue:"قاعة ليلتي — طريق الإسكندرية الصحراوي"},{n1:"Omar Farouk",n2:"Salma Radwan",venue:"فندق النيل — الزمالك، القاهرة"}]},
+ katb:{label:"كتب كتاب",shapeLabel:"قوس محراب إسلامي",ornament:"☪",designsTitle:"تصميمات كتب الكتاب",icon:"pen",cardTitle:"دعوة كتب كتاب",name1Label:"اسم العريس (بالإنجليزي)",name2Label:"اسم العروسة (بالإنجليزي)",twoNames:true,intro:"بسم الله نبدأ أجمل حكاية.. يتشرفان بدعوتكم لحضور عقد قرانهما وكتب الكتاب",sampleMsg:"باركولنا وشاركونا فرحة كتب الكتاب.. دعواتكم وحضوركم أغلى هدية",samples:[{n1:"Ahmed Sami",n2:"Habiba Khaled",venue:"مسجد الحامدية الشاذلية — المهندسين، الجيزة"},{n1:"Youssef Adel",n2:"Mariam Tarek",venue:"دار مناسبات النصر — مدينة نصر، القاهرة"}]},
+ birthday:{label:"عيد ميلاد",shapeLabel:"تذكرة حفلة وبالونات",ornament:"★",designsTitle:"تصميمات عيد الميلاد",icon:"cake",cardTitle:"دعوة عيد ميلاد",name1Label:"اسم صاحب/صاحبة العيد ميلاد (بالإنجليزي)",name2Label:"",twoNames:false,intro:"سنة حلوة يا جميل.. ندعوكم للاحتفال بعيد ميلاد",sampleMsg:"تورتة وشموع وضحك للصبح.. وجودكم هو أحلى هدية",samples:[{n1:"Layan Mohamed",n2:"",venue:"كافيه روز — المعادي، القاهرة"},{n1:"Adam Hossam",n2:"",venue:"البيت — مدينة نصر، القاهرة"}]},
+ baby:{label:"سبوع",shapeLabel:"سحابة وهلال ونجوم",ornament:"☾",designsTitle:"تصميمات السبوع",icon:"baby",cardTitle:"دعوة سبوع",name1Label:"اسم المولود/المولودة (بالإنجليزي)",name2Label:"اسما الوالدين بالإنجليزي (اختياري)",twoNames:true,intro:"بفضل الله رزقنا بمولودنا الغالي، ونتشرف بدعوتكم لحضور السبوع",sampleMsg:"نورت الدنيا بقدومه.. شاركونا فرحة السبوع والحلاوة علينا",samples:[{n1:"Zaid Ahmed Sami",n2:"Ahmed & Habiba",venue:"البيت — حلوان، القاهرة"},{n1:"Talia Karim Walid",n2:"Karim & Nourhan",venue:"قاعة الطفل السعيد — الجيزة"}]}
 };
 
 var DESIGNS=[
@@ -988,6 +995,10 @@ document.querySelectorAll("[data-package]").forEach(function(btn){
 var els={occGrid:$("occGrid"),rail:$("designRail"),grid:$("designGrid"),name1:$("name1"),name2:$("name2"),name1Label:$("name1Label"),name2Label:$("name2Label"),name2Field:$("name2Field"),date:$("dateInput"),time:$("timeInput"),venue:$("venueInput"),msg:$("msgInput"),phone:$("phoneInput"),qr:$("qrInput"),stage:$("stage"),countdown:$("countdown"),card:$("inviteCard"),wa:$("waBtn"),download:$("downloadBtn")};
 function design(){for(var i=0;i<DESIGNS.length;i++)if(DESIGNS[i].id===state.design)return DESIGNS[i];return DESIGNS[0]}
 function occasion(){return OCCASIONS[state.occasion]}
+function isLatinName(v){v=String(v||"").trim();return /[A-Za-z]/.test(v)&&!/[\u0600-\u06FF]/.test(v)}
+function nameConnector(occKey,n1,n2){var en=isLatinName(n1)&&( !String(n2||"").trim()||isLatinName(n2));if(occKey==="baby")return en?"from":"من";return en?"&":"و"}
+function joinedNames(occKey,n1,n2){n1=String(n1||"").trim();n2=String(n2||"").trim();return n2?n1+" "+nameConnector(occKey,n1,n2)+" "+n2:n1}
+
 var OCC_ORDER={engagement:["velvet","blush","lilac","sapphire","floral"],wedding:["navy","noir","sapphire","velvet","emerald","ivory"],katb:["katb-arch","ivory","emerald","floral"],birthday:["birthday-gold","birthday-blush","noir","blush"],baby:["baby-cloud","baby-mint","lilac","blush"]};
 function designsForOccasion(){
  var order=OCC_ORDER[state.occasion]||[];
@@ -996,6 +1007,7 @@ function designsForOccasion(){
 }
 function applyOccasionShape(){
  var o=occasion();
+ if(typeof couplePhotos!=="undefined"&&couplePhotos)renderCouple();
  els.stage.setAttribute("data-occasion",state.occasion);
  els.card.setAttribute("data-occasion",state.occasion);
  $("stageOrnament").textContent=o.ornament;
@@ -1150,7 +1162,7 @@ function enterGuestMode(data){
  }
  $("guestMusicCredit").innerHTML=musicCreditHTML();
  var names=els.name1.value.trim();
- if(OCCASIONS[data.o].twoNames&&els.name2.value.trim())names+=" و "+els.name2.value.trim();
+ if(OCCASIONS[data.o].twoNames&&els.name2.value.trim())names=joinedNames(state.occasion,names,els.name2.value.trim());
  document.title=OCCASIONS[data.o].cardTitle+(names?" — "+names:"")+" | Habivite";
  $("finalGalleryText").textContent="فرحتنا ما تكملش غير بحضوركم.. مستنيينكم تنوّرونا وتشاركونا أجمل لحظات اليوم.";
  $("finalGalleryLink").style.display="none";
@@ -1162,7 +1174,7 @@ function enterGuestMode(data){
 
 function shareText(){
  var o=occasion(),names=els.name1.value.trim()||"…";
- if(o.twoNames&&els.name2.value.trim())names+=" و "+els.name2.value.trim();
+ if(o.twoNames&&els.name2.value.trim())names=joinedNames(state.occasion,names,els.name2.value.trim());
  var lines=["افتح الدعوة وعيش المشهد من أول ضغطة ✨",o.cardTitle,names,fmtDate()+(fmtTime()?" — "+fmtTime():""),"المكان: "+(els.venue.value.trim()||"")];
  if(els.msg.value.trim())lines.push(els.msg.value.trim());
  if(els.phone.value.trim())lines.push("للتواصل: "+els.phone.value.trim());
@@ -1170,7 +1182,7 @@ function shareText(){
  var link=guestLink();if(link)lines.push(link);
  return lines.filter(function(l,i){return l&&lines.indexOf(l)===i}).join("\n");
 }
-function sync(cls,val){var n=document.querySelectorAll("."+cls);for(var i=0;i<n.length;i++)n[i].textContent=val}
+function sync(cls,val){var n=document.querySelectorAll("."+cls);for(var i=0;i<n.length;i++){n[i].textContent=val;if(cls==="sync-name1"||cls==="sync-name2"){var en=isLatinName(val);n[i].classList.toggle("latin-name",en);n[i].setAttribute("dir",en?"ltr":"auto")}if(cls==="sync-amp"){var ea=val==="&"||val==="from";n[i].classList.toggle("latin-amp",ea);n[i].setAttribute("dir",ea?"ltr":"auto")}}}
 var _libCache={};
 function loadLib(url){if(_libCache[url])return _libCache[url];_libCache[url]=new Promise(function(res,rej){var sc=document.createElement("script");sc.src=url;sc.async=true;sc.onload=res;sc.onerror=function(){delete _libCache[url];rej(new Error("load"))};document.head.appendChild(sc)});return _libCache[url]}
 var qrTimer=null;
@@ -1190,9 +1202,9 @@ function renderQR(){
 function render(){
  var o=occasion(),d=design();
  sync("sync-occ",o.cardTitle);sync("sync-intro",o.intro);
- sync("sync-name1",els.name1.value.trim()||"الاسم الأول");
+ sync("sync-name1",els.name1.value.trim()||"Your Name");
  sync("sync-name2",(o.twoNames&&els.name2.value.trim())?els.name2.value.trim():"");
- sync("sync-amp",state.occasion==="baby"?"من":"و");
+ sync("sync-amp",nameConnector(state.occasion,els.name1.value,els.name2.value));
  var showAmp=!!(o.twoNames&&els.name2.value.trim());
  document.querySelectorAll(".sync-amp").forEach(function(n){n.style.display=showAmp?"":"none"});
  sync("sync-rule-symbol",o.ornament.charAt(0));
@@ -1201,7 +1213,7 @@ function render(){
  var cd=countdownText();els.countdown.textContent=cd;sync("sync-count",cd);
  var dn="—";if(els.date.value){var p=els.date.value.split("-");if(p.length===3)dn=p[2]+" · "+p[1]+" · "+p[0]}
  sync("sync-datenum",dn);
- var n1=(els.name1.value.trim()||"أ").charAt(0),n2=(els.name2.value.trim()||"").charAt(0);
+ var n1=(els.name1.value.trim()||"H").charAt(0),n2=(els.name2.value.trim()||"").charAt(0);
  $("sealMono").textContent=n2?n1+" ♥ "+n2:n1+" ♥";
  els.wa.href="https://wa.me/?text="+encodeURIComponent(shareText());
  renderQR();
@@ -1537,17 +1549,20 @@ function drawInvitationPNG(){
   x.textAlign="center";x.textBaseline="middle";try{x.direction="rtl"}catch(e){}
   if(!d.light){x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=18}
   var blocks=[];
-  function add(text,font,color,lh,gap,maxW){
+  function add(text,font,color,lh,gap,maxW,dir){
    if(!String(text||"").trim())return;
-   x.font=font;blocks.push({lines:wrapLines(x,text,maxW||800),font:font,color:color,lh:lh,gap:gap||0});
+   x.font=font;blocks.push({lines:wrapLines(x,text,maxW||800),font:font,color:color,lh:lh,gap:gap||0,dir:dir||"rtl"});
   }
   add(o.ornament,'54px "Amiri",serif',d.accent,66,6);
   add(o.cardTitle,'700 58px "Aref Ruqaa","Amiri",serif',d.accent,88,10);
   add(o.intro,'40px "Amiri",serif',d.ink,68,22,760);
-  add(els.name1.value.trim()||"الاسم الأول",'700 92px "Aref Ruqaa","Amiri",serif',d.ink,140,0,860);
-  if(o.twoNames&&els.name2.value.trim()){
-   add(state.occasion==="baby"?"من":"و",'700 42px "Aref Ruqaa","Amiri",serif',d.accent,56,0);
-   add(els.name2.value.trim(),'700 92px "Aref Ruqaa","Amiri",serif',d.ink,140,14,860);
+  var _n1=els.name1.value.trim()||"Your Name",_n2=els.name2.value.trim();
+  function addName(t,gap){var en=isLatinName(t);add(t,en?'118px "Great Vibes",cursive':'700 92px "Aref Ruqaa","Amiri",serif',d.ink,en?132:140,gap,860,en?"ltr":"rtl")}
+  addName(_n1,0);
+  if(o.twoNames&&_n2){
+   var _c=nameConnector(state.occasion,_n1,_n2),_en=_c==="&"||_c==="from";
+   add(_c,_en?'58px "Great Vibes",cursive':'700 42px "Aref Ruqaa","Amiri",serif',d.accent,56,0,800,_en?"ltr":"rtl");
+   addName(_n2,14);
   }
   add(fmtDate(),'700 46px "Aref Ruqaa","Amiri",serif',d.ink,76,4,840);
   add(fmtTime(),'40px "Amiri",serif',d.ink,64,0);
@@ -1557,7 +1572,7 @@ function drawInvitationPNG(){
   var total=blocks.reduce(function(a,b){return a+b.lines.length*b.lh+b.gap},0)+(qrEl?190:0);
   var y=Math.max(120,(H-total)/2);
   blocks.forEach(function(b){
-   x.font=b.font;x.fillStyle=b.color;
+   x.font=b.font;x.fillStyle=b.color;try{x.direction=b.dir}catch(e){}
    b.lines.forEach(function(l){x.fillText(l,W/2,y+b.lh/2);y+=b.lh});
    y+=b.gap;
   });
@@ -1591,6 +1606,11 @@ els.download.addEventListener("click",function(){
 
 /* ---------- photos ---------- */
 var couplePhotos=[],guestPhotos=[];
+/* AI default example photo per occasion; uploaded client photos always replace it.
+   Suppressed in guest mode so a real guest link never shows strangers. Baby/sebou
+   image still to be generated (image tool limit), so it intentionally has none yet. */
+var DEFAULT_PHOTOS={engagement:"assets/ai-engagement.webp",wedding:"assets/ai-wedding.webp",katb:"assets/ai-katb.webp",birthday:"assets/ai-birthday.webp",baby:"assets/ai-baby.webp"};
+function effectiveCouplePhotos(){if(couplePhotos.length)return couplePhotos;if(guestMode)return [];var u=DEFAULT_PHOTOS[state.occasion];return u?[{url:u,name:"صورة توضيحية بالذكاء الاصطناعي"}]:[]}
 function addFiles(list,arr,done){
  var added=0;
  Array.prototype.forEach.call(list||[],function(f){
@@ -1613,18 +1633,19 @@ function renderCouple(){
  });
  $("coupleEmpty").style.display=couplePhotos.length?"none":"";
  $("coupleCount").textContent=arDigits(couplePhotos.length)+" صورة";
+ var eff=effectiveCouplePhotos();
  var cover=$("coverPhoto");
- if(couplePhotos.length){$("coverPhotoImg").src=couplePhotos[0].url;cover.classList.add("show")}
+ if(eff.length){$("coverPhotoImg").src=eff[0].url;cover.classList.add("show")}
  else{cover.classList.remove("show");$("coverPhotoImg").removeAttribute("src")}
  var bg=$("coupleBookGrid");bg.innerHTML="";
- couplePhotos.slice(0,4).forEach(function(item,i){
+ eff.slice(0,4).forEach(function(item,i){
   var fig=document.createElement("figure");
-  if(couplePhotos.length>4&&i===3){fig.className="more";fig.textContent="+"+arDigits(couplePhotos.length-3)+" صورة كمان"}
+  if(eff.length>4&&i===3){fig.className="more";fig.textContent="+"+arDigits(eff.length-3)+" صورة كمان"}
   else{var img=document.createElement("img");img.src=item.url;img.alt="صورة صحاب المناسبة";fig.appendChild(img)}
   bg.appendChild(fig);
  });
- bg.style.display=couplePhotos.length?"grid":"none";
- $("coupleBookEmpty").style.display=couplePhotos.length?"none":"";
+ bg.style.display=eff.length?"grid":"none";
+ $("coupleBookEmpty").style.display=eff.length?"none":"";
 }
 function renderGuest(){
  var grid=$("galleryGrid");grid.innerHTML="";

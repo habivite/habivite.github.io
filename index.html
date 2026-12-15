@@ -203,6 +203,54 @@ a{color:inherit}
 .stage[data-motion="letterbox"][data-phase="opening"] .bar-top{transform:translateY(-96%)}
 .stage[data-motion="letterbox"][data-phase="opening"] .bar-bottom{transform:translateY(96%)}
 
+/* ---- Habivite grand curtain: every design, main experience + guest link ---- */
+.gate{display:none!important} /* old camouflaged design-image gates */
+.closed-layer{z-index:20}
+.curtain{position:absolute;inset:0;z-index:17;overflow:hidden;pointer-events:none}
+.curtain-panel{position:absolute;top:0;bottom:0;width:51%;will-change:transform;
+  background-color:var(--seal);
+  background-image:
+   radial-gradient(circle at 50% 50%,rgba(240,217,174,.16) 0 2px,transparent 3px),
+   repeating-linear-gradient(90deg,rgba(0,0,0,.62) 0 8px,rgba(0,0,0,.22) 8px 20px,rgba(255,235,205,.16) 20px 29px,rgba(255,235,205,.02) 29px 40px,rgba(0,0,0,.4) 40px 56px),
+   linear-gradient(180deg,rgba(0,0,0,.42),transparent 18%,transparent 76%,rgba(0,0,0,.58)),
+   linear-gradient(90deg,var(--seal2),var(--seal) 48%,var(--seal2));
+  background-size:34px 34px,56px 100%,100% 100%,100% 100%;
+  transition:transform 1.9s cubic-bezier(.65,0,.18,1) .38s}
+.curtain-left{left:0;transform-origin:left center;box-shadow:18px 0 34px rgba(0,0,0,.55)}
+.curtain-right{right:0;transform-origin:right center;box-shadow:-18px 0 34px rgba(0,0,0,.55)}
+/* gold inner braid + fringe, so the centre seam reads instantly */
+.curtain-panel::after{content:"";position:absolute;top:0;bottom:0;width:7px;
+  background:repeating-linear-gradient(180deg,#f4e3ba 0 7px,#b98a45 7px 13px,#6e4d1c 13px 18px);
+  box-shadow:0 0 14px rgba(227,197,140,.55)}
+.curtain-left::after{right:0;border-left:2px solid rgba(0,0,0,.45)}
+.curtain-right::after{left:0;border-right:2px solid rgba(0,0,0,.45)}
+.curtain-panel::before{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;
+  background:repeating-linear-gradient(90deg,#e3c58c 0 3px,transparent 3px 9px);opacity:.8}
+.curtain-valance{position:absolute;top:0;left:0;right:0;height:72px;z-index:2;
+  background-color:var(--seal2);
+  background-image:
+   repeating-linear-gradient(90deg,rgba(0,0,0,.7) 0 7px,rgba(0,0,0,.25) 7px 15px,rgba(255,235,205,.18) 15px 21px,rgba(0,0,0,.45) 21px 34px),
+   linear-gradient(180deg,var(--seal),var(--seal2));
+  background-size:34px 100%,100% 100%;
+  clip-path:polygon(0 0,100% 0,100% 58%,92% 100%,84% 62%,75% 100%,67% 62%,58% 100%,50% 66%,42% 100%,33% 62%,25% 100%,16% 62%,8% 100%,0 58%);
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+/* Part from the centre and gather into unmistakable side drapes */
+.stage[data-phase="opening"] .curtain-left,.stage[data-phase="reveal"] .curtain-left,.stage[data-phase="final"] .curtain-left{transform:scaleX(.17)}
+.stage[data-phase="opening"] .curtain-right,.stage[data-phase="reveal"] .curtain-right,.stage[data-phase="final"] .curtain-right{transform:scaleX(.17)}
+/* names sit ON the velvet, readable on every design */
+.closed-layer .closed-names,.stage.light .closed-layer .closed-names{color:#fff8ec;text-shadow:0 3px 18px rgba(0,0,0,.9),0 0 34px rgba(227,197,140,.25)}
+.closed-layer .closed-occ{color:#ecd29c}
+.closed-layer .closed-date,.closed-layer .tap-hint,.stage.light .closed-layer .tap-hint{color:#fff8ec;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.closed-layer{padding-top:92px}
+.stage[data-phase="opening"] .closed-intro{opacity:0;transform:translateY(-14px);transition:opacity .7s ease 1.15s,transform .7s ease 1.15s}
+.stage-scroll-cue{position:absolute;z-index:32;left:0;right:0;margin-inline:auto;width:max-content;bottom:74px;display:none;border:1.5px solid var(--accent);background:rgba(8,2,5,.72);color:#fff8ec;border-radius:999px;padding:8px 18px;font-family:"Tajawal",sans-serif;font-weight:800;font-size:.9rem;white-space:nowrap;backdrop-filter:blur(8px);box-shadow:0 14px 30px rgba(0,0,0,.4);animation:scrollHint 2.2s ease-in-out infinite}
+.stage[data-phase="final"] .stage-scroll-cue{display:block}
+.stage[data-phase="final"] .page{padding-bottom:150px}
+.stage[data-phase="final"] .page[data-page="0"].has-photo{padding-bottom:132px}
+.stage{scroll-margin-top:102px}
+@media(max-width:940px){.stage{height:min(820px,calc(100svh - 112px))}}
+@media(prefers-reduced-motion:reduce){.curtain-panel{transition:none}.stage-scroll-cue{animation:none}}
+
 /* intermediate embossed reveal */
 .reveal-layer{position:absolute;inset:0;z-index:14;display:grid;place-items:center;padding:64px 26px;opacity:0;pointer-events:none;transition:opacity 1.35s ease;
   background:linear-gradient(180deg,rgba(250,245,235,.2),rgba(238,228,208,.34)),url("assets/image-02-186b88cee0.webp") center/cover no-repeat;color:#571d28}
@@ -464,6 +512,7 @@ a{color:inherit}
       <div class="stage-final-bg" id="stageFinalBg"></div>
       <div class="stage-shade"></div><div class="stage-grain"></div>
       <div class="gate gate-a" id="gateA"></div><div class="gate gate-b" id="gateB"></div>
+      <div class="curtain" id="grandCurtain" aria-hidden="true"><div class="curtain-panel curtain-left"></div><div class="curtain-panel curtain-right"></div><div class="curtain-valance"></div></div>
       <div class="fall-layer" id="fallLayer" aria-hidden="true"></div>
       <div class="bar bar-top"></div><div class="bar bar-bottom"></div>
       <div class="stage-top">
@@ -549,6 +598,7 @@ a{color:inherit}
       </div>
 
       <button class="skip-btn" id="skipBtn" type="button">Skip →</button>
+      <button class="stage-scroll-cue" id="stageScrollCue" type="button">انزل للعدّاد والتفاصيل ↓</button>
       <div class="page-nav">
         <button class="nav-btn" id="prevPage" type="button" aria-label="الصفحة اللي قبلها">›</button>
         <div class="dots" id="pageDots" aria-label="تنقل بين الصفحات"></div>
@@ -591,6 +641,7 @@ a{color:inherit}
   <section class="guest-actions" id="guestActions" aria-label="تأكيد الحضور" hidden>
     <h2>تأكيد الحضور</h2>
     <p class="guest-actions-intro">قولنا جاي ولا لأ، وسيب كلمة حلوة لو حابب.</p>
+    <p class="rsvp-demo" id="rsvpDemoNote" hidden>ده مثال للتجربة بس — مش هيتبعت حاجة لأي رقم.</p>
     <div class="field">
       <label for="rsvpName">اسمك</label>
       <input id="rsvpName" type="text" maxlength="80" autocomplete="name" placeholder="اكتب اسمك" />
@@ -606,7 +657,7 @@ a{color:inherit}
     </div>
     <p class="rsvp-error" id="rsvpError" aria-live="polite"></p>
     <button class="btn btn-wa rsvp-send" id="rsvpSend" type="button">ابعت على واتساب</button>
-    <p class="rsvp-note">الزرار هيفتح واتساب برسالة جاهزة تبعتها لصاحب المناسبة. الرسالة مش بتتخزن في Habivite ولا بتظهر لباقي الضيوف.</p>
+    <p class="rsvp-note" id="rsvpNote">الزرار هيفتح واتساب برسالة جاهزة تبعتها لصاحب المناسبة. الرسالة مش بتتخزن في Habivite ولا بتظهر لباقي الضيوف.</p>
   </section>
   <section class="flow-card guest-thanks reveal-section" aria-label="Thank you">
     <div class="thanks-fall sync-rule-symbol" aria-hidden="true">♥</div>
@@ -836,7 +887,7 @@ body.guest .guest-bar{order:3;display:flex;flex-direction:column;align-items:cen
 .guest-bar .guest-credit{font-family:"Tajawal",sans-serif;font-size:.78rem;color:var(--muted)}
 .guest-bar .guest-credit a{color:var(--gold)}
 .guest-actions{display:none}
-body.guest.opened .guest-actions:not([hidden]){order:3;display:block;width:min(520px,100%);border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:linear-gradient(165deg,rgba(255,248,238,.09),rgba(255,248,238,.035));box-shadow:0 24px 60px rgba(0,0,0,.32)}
+body.opened .guest-actions:not([hidden]){order:3;grid-column:1/-1;justify-self:center;display:block;width:min(520px,100%);border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:linear-gradient(165deg,rgba(255,248,238,.09),rgba(255,248,238,.035));box-shadow:0 24px 60px rgba(0,0,0,.32)}
 .guest-actions h2{font-family:"Aref Ruqaa",serif;margin:0;color:#fff8ec;text-align:center;font-size:1.65rem;line-height:1.6}
 .guest-actions-intro{color:var(--muted);text-align:center;margin:2px 0 16px}
 .guest-actions .field{margin-top:13px}
@@ -852,8 +903,8 @@ body.guest.opened .guest-actions:not([hidden]){order:3;display:block;width:min(5
 @media(max-width:420px){.rsvp-choices{grid-template-columns:1fr}.guest-actions{padding:19px 16px}}
 /* interactive guest scroll, original Habivite styling */
 .guest-flow,.guest-thanks,.floating-music{display:none}
-body.guest.opened .guest-flow{order:2;display:flex;flex-direction:column;align-items:center;gap:18px;width:min(520px,100%);direction:ltr}
-body.guest.opened .guest-thanks{order:4;display:block;width:min(520px,100%);direction:ltr}
+body.opened .guest-flow{order:2;grid-column:1/-1;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:18px;width:min(520px,100%);direction:ltr}
+body.opened .guest-thanks{order:4;grid-column:1/-1;justify-self:center;display:block;width:min(520px,100%);direction:ltr}
 body.guest .guest-bar{order:5;display:none}
 body.guest.opened .guest-bar{display:flex}
 .scroll-hint{margin:2px 0 0;font-family:"Cinzel",serif;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);animation:scrollHint 2.2s ease-in-out infinite}
@@ -882,10 +933,13 @@ body.guest.opened .guest-bar{display:flex}
 .fall-piece.petal.gold{background:linear-gradient(150deg,rgba(250,238,210,.96),rgba(211,175,112,.9) 60%,rgba(154,116,52,.92))}
 .fall-piece.star{color:#e3c58c;font-size:18px;line-height:1;text-shadow:0 2px 10px rgba(227,197,140,.75)}
 @keyframes habiviteFall{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}8%{opacity:1}82%{opacity:.95}100%{transform:translate3d(var(--drift,40px),105svh,0) rotate(560deg);opacity:0}}
-body.guest .floating-music{display:grid;place-items:center;position:fixed;z-index:65;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:54px;height:54px;min-height:54px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(18,7,11,.82);color:#fff8ec;font-size:1.35rem;box-shadow:0 16px 38px rgba(0,0,0,.45);backdrop-filter:blur(9px)}
-body.guest .floating-music.on{background:linear-gradient(135deg,#ecd29c,#b98a45);color:#2a1608}
-body.guest .floating-music.on span{animation:musicPulse 1.6s ease-in-out infinite}
+body.past-stage .floating-music{display:grid;place-items:center;position:fixed;z-index:65;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:54px;height:54px;min-height:54px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(18,7,11,.82);color:#fff8ec;font-size:1.35rem;box-shadow:0 16px 38px rgba(0,0,0,.45);backdrop-filter:blur(9px)}
+body.guest .floating-music.on,body.opened .floating-music.on{background:linear-gradient(135deg,#ecd29c,#b98a45);color:#2a1608}
+body.guest .floating-music.on span,body.opened .floating-music.on span{animation:musicPulse 1.6s ease-in-out infinite}
 @keyframes musicPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.rsvp-demo{margin:0 0 6px;text-align:center;font-weight:800;color:var(--gold);border:1px dashed var(--line);border-radius:999px;padding:6px 14px}
+.rsvp-error.success{color:#9fe8b4}
+@media(max-width:940px){.guest-flow{order:2}.guest-actions{order:3}.guest-thanks{order:4}.hero-copy{order:5!important}}
 @media(prefers-reduced-motion:reduce){.reveal-section{opacity:1;transform:none;transition:none}.scroll-hint,body.guest .floating-music.on span{animation:none}.fall-layer{display:none}}
 </style>
 
@@ -1405,10 +1459,11 @@ $("rsvpSend").addEventListener("click",function(){
  var err=$("rsvpError"),name=$("rsvpName").value.trim(),
      picked=document.querySelector('input[name="rsvpChoice"]:checked'),
      dedication=$("rsvpDedication").value.trim();
- err.textContent="";
- if(!guestRsvpPhone)return;
+ err.textContent="";err.classList.remove("success");
+ if(guestMode&&!guestRsvpPhone)return;
  if(!name){err.textContent="اكتب اسمك الأول.";$("rsvpName").focus();return}
  if(!picked){err.textContent="اختار جاي ولا مش هقدر آجي.";return}
+ if(!guestMode){err.classList.add("success");err.textContent="تمام يا "+name+" ✅ ده مثال بس، ما اتبعتش حاجة. في دعوتك الحقيقية الرد هيوصلك على واتساب.";return}
  var o=occasion(),hosts=els.name1.value.trim();
  if(o.twoNames&&els.name2.value.trim())hosts=joinedNames(state.occasion,hosts,els.name2.value.trim());
  var lines=["أهلاً، أنا "+name,"بخصوص دعوة "+o.label+(hosts?" — "+hosts:"")];
@@ -1461,20 +1516,21 @@ function spawnFall(){
 /* Names write themselves on the closed guest scene. Each step writes a
    longer substring into the SAME text node (never one span per letter), so
    Arabic letters stay connected/shaped and English script stays intact. */
-var typingTimer=null;
+var typingTimer=null,typingDone=null;
 function graphemes(t){
  if(window.Intl&&Intl.Segmenter){try{return Array.from(new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(t),function(x){return x.segment})}catch(e){}}
  return Array.from(t);
 }
 function finishTyping(){
- clearTimeout(typingTimer);typingTimer=null;$("typingCursor").hidden=true;
+ clearTimeout(typingTimer);typingTimer=null;typingDone=null;$("typingCursor").hidden=true;
  var box=$("closedNames");
  box.querySelector(".sync-name1").textContent=els.name1.value.trim()||"Your Name";
  box.querySelector(".sync-name2").textContent=occasion().twoNames?els.name2.value.trim():"";
  box.querySelector(".sync-amp").style.display=(occasion().twoNames&&els.name2.value.trim())?"":"none";
 }
-function typeClosedNames(){
- if(!guestMode||reduced){finishTyping();return}
+function typeClosedNames(onDone){
+ if(reduced){finishTyping();if(onDone)onDone();return}
+ typingDone=onDone||null;
  clearTimeout(typingTimer);
  var box=$("closedNames"),n1=box.querySelector(".sync-name1"),amp=box.querySelector(".sync-amp"),n2=box.querySelector(".sync-name2"),cursor=$("typingCursor");
  var first=els.name1.value.trim()||"Your Name",second=occasion().twoNames?els.name2.value.trim():"";
@@ -1487,7 +1543,7 @@ function typeClosedNames(){
  typingTimer=setTimeout(function begin(){
   n1.textContent="";n2.textContent="";amp.style.display="none";cursor.hidden=false;
   (function step(){
-   if(pi>=parts.length){cursor.hidden=true;typingTimer=null;return}
+   if(pi>=parts.length){cursor.hidden=true;typingTimer=null;var cb=typingDone;typingDone=null;if(cb)cb();return}
    if(pi===1&&ci===0&&second)amp.style.display="";
    var part=parts[pi];ci++;
    part.el.textContent=part.chars.slice(0,ci).join("");
@@ -1666,7 +1722,7 @@ function startMusic(){
  var src=currentMusic().src;
  if(audio.getAttribute("data-src")!==src){audio.src=src;audio.setAttribute("data-src",src);audio.volume=0}
  var pr=audio.play();
- if(pr&&pr.catch)pr.catch(function(){});
+ if(pr&&pr.catch)pr.catch(function(){musicOn=false;setMusicUI()});
  musicOn=true;setMusicUI();fadeTo(musicVolume,2600);
 }
 function stopMusic(){
@@ -1749,24 +1805,37 @@ els.stage.addEventListener("touchend",function(e){
  if(Math.abs(dx)>48)stepPage(dx<0?1:-1);
  touchX=null;
 },{passive:true});
-function showFinal(){clearTimers();setPhase("final");document.body.classList.add("opened");setPage(0)}
+function showFinal(){clearTimers();setPhase("final");document.body.classList.add("opened");setPage(0);spawnFall();updateLiveCountdown()}
+var silentOpen=false;
 function openInvitation(){
  if(state.phase==="opening"||state.phase==="reveal")return;
  if(state.phase==="final"){resetStage();later(openInvitation,420);return}
  finishTyping();setPhase("opening");spawnFall();
- if(musicWanted)startMusic();
+ if(musicWanted&&!silentOpen)startMusic();silentOpen=false;
  if(reduced){later(showFinal,250);return}
- later(function(){setPhase("reveal")},1650);
- later(showFinal,3900);
+ later(function(){setPhase("reveal")},2450);
+ later(showFinal,4050);
 }
-function resetStage(){clearTimers();document.body.classList.remove("opened");$("fallLayer").innerHTML="";setPhase("closed");setPage(0);typeClosedNames()}
+function resetStage(onTyped){clearTimers();document.body.classList.remove("opened");$("fallLayer").innerHTML="";
+ var panels=document.querySelectorAll(".curtain-panel");panels.forEach(function(x){x.style.transition="none"});
+ setPhase("closed");void els.stage.offsetWidth; /* curtain snaps shut, never drifts during typing */
+ panels.forEach(function(x){x.style.transition=""});
+ setPage(0);typeClosedNames(onTyped)}
 $("sealBtn").addEventListener("click",openInvitation);
 $("closedLayer").addEventListener("click",function(e){if(e.target.id!=="sealBtn")openInvitation()});
 $("skipBtn").addEventListener("click",showFinal);
-$("replayBtn").addEventListener("click",function(){resetStage();later(openInvitation,380)});
+function playExperience(silent){
+ silentOpen=!!silent;
+ if(!silent&&musicWanted)startMusic(); /* inside the tap, so browsers allow the music */
+ resetStage(function(){later(openInvitation,380)});
+ spawnFall();
+}
+$("replayBtn").addEventListener("click",function(){playExperience(false)});
+$("stageScrollCue").addEventListener("click",function(){$("guestFlow").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})});
 function openFromCta(){
- els.stage.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
- later(openInvitation,reduced?50:520);
+ if(musicWanted)startMusic();
+ els.stage.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+ later(function(){playExperience(false)},reduced?50:460);
 }
 $("heroOpen").addEventListener("click",openFromCta);
 $("quickOpen").addEventListener("click",openFromCta);
@@ -2023,9 +2092,27 @@ if(guestParam&&guestParam.data){enterGuestMode(guestParam.data)}
 else{
  buildOccasions();applyOccasion(false);applyOccasionShape();buildDesigns();
  selectDesign("velvet",false);
+ $("guestActions").hidden=false;$("rsvpJump").hidden=false;$("rsvpDemoNote").hidden=false;
+ $("rsvpSend").textContent="جرّب تأكيد الحضور (مثال)";
+ $("rsvpNote").textContent="في لينك الضيوف الحقيقي، الزرار بيفتح واتساب برسالة جاهزة لصاحب المناسبة لو كتب رقمه. هنا ده مثال بس ومش بيتبعت حاجة.";
+ spawnFall();
+ /* The demo invitation performs by itself the first time it is on screen:
+    typing names, petals, curtain, final card and the scroll sections.
+    Silent until the visitor taps (browsers block sound before a tap). */
+ if(!reduced&&"IntersectionObserver" in window){
+  var autoPlayed=false;
+  var autoObserver=new IntersectionObserver(function(entries){
+   if(autoPlayed||!entries[0].isIntersecting)return;
+   autoPlayed=true;autoObserver.disconnect();playExperience(true);
+  },{threshold:.42});
+  autoObserver.observe(els.stage);
+ }
  if(guestParam&&guestParam.invalid)setTimeout(function(){toast("اللينك ده مش سليم، فتحنالك الصفحة الرئيسية")},600);
 }
 setMusicUI();setPage(0);
+window.addEventListener("scroll",function(){
+ document.body.classList.toggle("past-stage",document.body.classList.contains("opened")&&els.stage.getBoundingClientRect().bottom<window.innerHeight*.55);
+},{passive:true});
 })();
 </script>
 </body>

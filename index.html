@@ -1711,7 +1711,7 @@ function renderQR(){
   var wantsQr=/^https?:\/\/.+/i.test(url);
   $("qrBox").classList.toggle("show",ok);$("qrCap").style.display=ok?"":"none";$("qrMini").classList.toggle("show",ok);
   $("qrCode").innerHTML="";$("qrCodeMini").innerHTML="";
-  if(wantsQr&&typeof QRCode!=="function"){loadLib("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js").then(function(){if(els.qr.value.trim()===url)renderQR()}).catch(function(){});return}
+  if(wantsQr&&typeof QRCode!=="function"){loadLib("assets/qrcode.min.js").then(function(){if(els.qr.value.trim()===url)renderQR()}).catch(function(){});return}
   if(ok&&typeof QRCode==="function"){
    try{new QRCode($("qrCode"),{text:url,width:104,height:104,correctLevel:QRCode.CorrectLevel.M})}catch(e){}
    try{new QRCode($("qrCodeMini"),{text:url,width:72,height:72,correctLevel:QRCode.CorrectLevel.M})}catch(e){}

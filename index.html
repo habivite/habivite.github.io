@@ -304,6 +304,7 @@ a{color:inherit}
 .line-names .latin-name{font-size:1.22em;line-height:1.18}
 .line-ar{font-family:"Amiri","Aref Ruqaa",Georgia,serif;font-weight:700;font-size:1.25rem;line-height:1.85;color:#571d28;letter-spacing:0}
 .line-venue-en{font-family:"Cinzel",Georgia,"Times New Roman",serif;font-size:.82rem;line-height:1.7;letter-spacing:.06em;color:#571d28}
+.line-detail-en{font-family:"Cinzel",Georgia,"Times New Roman",serif;font-weight:700;font-size:.98rem;line-height:1.7;letter-spacing:.08em;color:#571d28}
 @media(max-width:430px){.blessing-layer,.line-details-layer{padding:72px 38px 58px}.line-details-card{min-height:478px;padding:32px 18px 24px}.basmala{font-size:1.28rem}.dua{font-size:1.22rem;line-height:2.1}.line-ar{font-size:1.13rem}}
 @media(prefers-reduced-motion:reduce){.blessing-layer,.line-details-layer,.line-step{transition:none}}
 
@@ -629,15 +630,15 @@ a{color:inherit}
           </div>
           <div class="line-step">
             <div class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></div>
-            <div class="line-ar" id="lineDateAr" dir="rtl" lang="ar"></div><div class="line-en sync-date" dir="ltr"></div>
+            <div class="line-detail-en sync-date" dir="ltr"></div>
           </div>
           <div class="line-step">
             <div class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></div>
-            <div class="line-ar" id="lineTimeAr" dir="rtl" lang="ar"></div><div class="line-en sync-time" dir="ltr"></div>
+            <div class="line-detail-en sync-time" dir="ltr"></div>
           </div>
           <div class="line-step">
             <div class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
-            <div class="line-ar" id="lineVenueAr" dir="rtl" lang="ar"></div><div class="line-venue-en" id="lineVenueEn" dir="ltr"></div>
+            <div class="line-venue-en sync-venue" dir="ltr"></div>
           </div>
         </div>
       </div>
@@ -1670,21 +1671,6 @@ function renderQR(){
   }
  },250);
 }
-function renderLineDetails(){
- var arDate="—";
- if(els.date.value){try{arDate=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(els.date.value+"T12:00:00"))}catch(e){}}
- $("lineDateAr").textContent=arDate;
- var arTime="—";
- if(els.time.value){var pp=els.time.value.split(":"),hh=parseInt(pp[0],10),h12=hh%12===0?12:hh%12;
-  arTime="الساعة "+arDigits(h12)+":"+arDigits(pp[1])+" "+(hh>=12?"مساءً":"صباحًا")}
- $("lineTimeAr").textContent=arTime;
- var venue=els.venue.value.trim()||"The Venue",venueAr=/[\u0600-\u06FF]/.test(venue);
- /* Never invent a translation of a client venue (or names): an Arabic venue
-    is the Arabic line; a Latin venue keeps its own words under an Arabic label. */
- $("lineVenueAr").textContent=venueAr?venue:"مكان المناسبة";
- $("lineVenueEn").textContent=venueAr?"The Venue":venue;
-}
-
 function render(){
  var o=occasion(),d=design();
  sync("sync-occ",o.cardTitle);sync("sync-intro",o.intro);
@@ -1704,7 +1690,7 @@ function render(){
  var n1=(els.name1.value.trim()||"H").charAt(0),n2=(els.name2.value.trim()||"").charAt(0);
  $("sealMono").textContent=n2?n1+" ♥ "+n2:n1+" ♥";
  els.wa.href="https://wa.me/?text="+encodeURIComponent(shareText());
- renderMapButton();updateLiveCountdown();renderLineDetails();
+ renderMapButton();updateLiveCountdown();
  renderQR();
 }
 function buildOccasions(){

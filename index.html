@@ -537,7 +537,7 @@ a{color:inherit}
 <header class="topnav">
   <a class="brand" href="#top" dir="ltr" aria-label="Habivite — Luxury Digital Invitations"><span class="brand-seal" aria-hidden="true">H</span><span class="brand-text"><span class="brand-wordmark">Habivite</span><span class="brand-tagline">Luxury Digital Invitations</span></span></a>
   <nav aria-label="أقسام الموقع">
-    <a href="#designs">التصميمات</a><a href="#editor">عدّل دعوتك</a><a href="#guestGallery">معرض المعازيم</a><a href="#pricing">الباقات</a>
+    <a href="#designs">التصميمات</a><a href="#editor">عدّل دعوتك</a><a href="#guestGallery">معرض الصور</a><a href="#pricing">الباقات</a>
   </nav>
 </header>
 
@@ -680,8 +680,8 @@ a{color:inherit}
           <h3>We Can't Wait to See You</h3>
           <p class="msg sync-msg"></p>
           <div class="rule"><span class="sync-rule-symbol" aria-hidden="true">♥</span></div>
-          <p id="finalGalleryText" style="margin:0;max-width:340px">Capture the day's sweetest moments and share them in the guest gallery, so the joy lives on in everyone's photos.</p>
-          <a class="btn btn-gold" id="finalGalleryLink" href="#guestGallery" style="margin-top:20px">Share Your Photos</a>
+          <p id="finalGalleryText" style="margin:0;max-width:340px">Try the photo gallery below and see how your sweetest moments can live inside your invitation.</p>
+          <a class="btn btn-gold" id="finalGalleryLink" href="#guestGallery" style="margin-top:20px">Try the Photo Gallery</a>
           <a class="btn btn-gold rsvp-jump" id="rsvpJump" href="#guestActions" hidden>RSVP</a>
         </article>
       </div>
@@ -1120,7 +1120,7 @@ body.guest .floating-music.on span,body.opened .floating-music.on span{animation
           <button class="btn btn-rose" id="downloadBtn" type="button">تحميل الدعوة صورة</button>
           <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">مشاركة واتساب</a>
           <button class="btn btn-gold span-all" id="guestLinkBtn" type="button">نسخ لينك الدعوة للضيوف</button>
-          <p class="guest-link-note">اللينك يشيل النص والتصميم والموسيقى، ورقم واتساب تأكيد الحضور لو كتبته. الصور المرفوعة مش بتسافر فيه.</p>
+          <p class="guest-link-note">اللينك يشيل النص والتصميم والموسيقى، ورقم واتساب تأكيد الحضور لو كتبته. الصور اللي ترفعها هنا للتجربة مش بتسافر فيه؛ لما تطلب، ابعت صورك واتساب وهنحطها جوّه دعوتك النهائية.</p>
           <input class="guest-link-fallback" id="guestLinkFallback" type="text" readonly hidden aria-label="لينك الدعوة للضيوف" />
           <button class="btn btn-ghost" id="copyBtn" type="button">نسخ نص الدعوة</button>
           <button class="btn btn-ghost" id="randomBtn" type="button">مثال جاهز للتجربة</button>
@@ -1146,9 +1146,9 @@ body.guest .floating-music.on span,body.opened .floating-music.on span{animation
   </div>
 </section>
 
-<section class="section panel" id="guestGallery" aria-label="معرض صور المعازيم">
-  <div class="step-head"><span class="step-num">٥</span><h3>معرض صور المعازيم</h3></div>
-  <p class="muted" style="margin-top:0">اتصوّرت في المناسبة؟ ارفع صورك هنا وهتظهر على طول في المعرض.</p>
+<section class="section panel" id="guestGallery" aria-label="جرّب معرض الصور">
+  <div class="step-head"><span class="step-num">٥</span><h3>جرّب معرض الصور</h3></div>
+  <p class="muted" style="margin-top:0">ارفع كام صورة هنا وشوف شكل المعرض في المعاينة على طول.</p>
   <div class="dropzone" id="dropzone">
     <p><b>اسحب صورك هنا أو اضغط للاختيار</b></p>
     <p class="muted">تقدر تختار أكتر من صورة مرة واحدة (JPG / PNG)</p>
@@ -1162,7 +1162,7 @@ body.guest .floating-music.on span,body.opened .floating-music.on span{animation
   <div class="row-between"><b>صور المناسبة <span class="count-pill" id="galleryCount">٠ صورة</span></b><button class="btn btn-ghost" id="clearGallery" type="button">مسح كل الصور</button></div>
   <div class="empty" id="galleryEmpty">لسه مفيش صور — كن أول واحد يوثّق الفرحة وارفع أول صورة</div>
   <div class="thumbs" id="galleryGrid"></div>
-  <p class="muted" style="font-size:.84rem;margin-bottom:0">ملحوظة: في النموذج الأولي ده الصور بتظهر أثناء جلستك الحالية؛ ربط المعرض المشترك بين كل الضيوف بييجي مع النسخة الكاملة.</p>
+  <p class="muted" style="font-size:.84rem;margin-bottom:0">الرفع هنا للتجربة والمعاينة على جهازك بس، ومش بيتبعت لينا. لما تطلب، ابعت صورك واتساب وهنحطها ليك في معرض صور دعوتك النهائية.</p>
 </section>
 
 <section class="section" id="pricing" aria-label="الباقات">
@@ -1199,10 +1199,10 @@ body.guest .floating-music.on span,body.opened .floating-music.on span{animation
       <ul>
         <li>كل مزايا الباقة الأساسية</li>
         <li>كل التصميمات المميزة للمناسبة</li>
-        <li>صور صحاب المناسبة جوّه الدعوة</li>
+        <li>صوركم على الغلاف وجوّه الدعوة — ابعتها واتساب وهنركّبها ليك</li>
         <li>تغيير الموسيقى أو رفع ملف عندك حق استخدامه</li>
         <li>كارت طباعة بنفس هوية الدعوة</li>
-        <li>معرض صور للمعازيم</li>
+        <li>صفحة معرض صور جوّه الدعوة، من الصور اللي تبعتها واتساب</li>
       </ul>
       <a class="btn btn-wa" href="#" target="_blank" rel="noopener" data-order="luxury">اطلب المميزة على واتساب</a>
       <button class="btn btn-gold" type="button" style="margin-top:10px" data-package="luxury">اختر المميزة وكمّل دعوتك</button>
@@ -2224,9 +2224,9 @@ function wireDrop(zoneId,inputId,arr,done,msg){
  zone.addEventListener("drop",function(e){if(e.dataTransfer&&addFiles(e.dataTransfer.files,arr,done))toast(msg)});
 }
 wireDrop("coupleDropzone","coupleInput",couplePhotos,renderCouple,"اتضافت صوركم — شوفوها في صفحة «صورنا»");
-wireDrop("dropzone","photoInput",guestPhotos,renderGuest,"اتضافت صورك في معرض المعازيم");
+wireDrop("dropzone","photoInput",guestPhotos,renderGuest,"اتضافت صورك في معاينة المعرض");
 $("clearCouple").addEventListener("click",function(){couplePhotos.forEach(function(p){URL.revokeObjectURL(p.url)});couplePhotos.length=0;renderCouple();toast("اتمسحت صور صحاب المناسبة")});
-$("clearGallery").addEventListener("click",function(){guestPhotos.forEach(function(p){URL.revokeObjectURL(p.url)});guestPhotos.length=0;renderGuest();toast("اتمسحت صور المعازيم")});
+$("clearGallery").addEventListener("click",function(){guestPhotos.forEach(function(p){URL.revokeObjectURL(p.url)});guestPhotos.length=0;renderGuest();toast("اتمسحت صور المعاينة")});
 $("coupleBookAdd").addEventListener("click",function(){$("coupleInput").click()});
 
 ["input","change"].forEach(function(ev){

@@ -1100,7 +1100,7 @@ body.guest .floating-music.on span,body.opened .floating-music.on span{animation
 
     <section class="panel" aria-label="نسخة الطباعة والمشاركة">
       <div class="row-between" style="margin-top:0"><h3 style="margin:0">نسخة الطباعة والمشاركة</h3><span class="countdown" id="countdown">—</span></div>
-      <p class="muted">نفس التصميم المختار في صورة واحدة جاهزة للتحميل والمشاركة. المعاينة الكاملة مجانية وبعلامة مائية، والعلامة بتتشال مع تفعيل الباقة.</p>
+      <p class="muted">نفس التصميم المختار في صورة واحدة جاهزة للتحميل والمشاركة. المعاينة الكاملة مجانية وبعلامة مائية، والعلامة بتتشال في النسخة اللي هتطلبها.</p>
       <div class="print-wrap" style="grid-template-columns:1fr;justify-items:center">
         <div class="invite-card has-wm" id="inviteCard" data-occasion="engagement">
           <div class="frame"></div>
@@ -1170,7 +1170,7 @@ body.guest .floating-music.on span,body.opened .floating-music.on span{animation
   <p>دفع مرة واحدة للمناسبة الواحدة — مش اشتراك، ومش بعدد المعازيم. جرّب كل حاجة الأول، وادفع بس لما تعجبك.</p></div>
   <div class="preview-banner">
     <b>معاينة <span dir="ltr">Habivite</span> الكاملة مجانية</b>
-    <p>كل التصميمات والحركات والموسيقى والصور مفتوحة للتجربة من غير دفع، بعلامة مائية على نسخة المعاينة. العلامة بتتشال بس لما تفعّل باقة.</p>
+    <p>كل التصميمات والحركات والموسيقى والصور مفتوحة للتجربة من غير دفع، بعلامة مائية على نسخة المعاينة. العلامة بتتشال بس في النسخة اللي هتطلبها.</p>
   </div>
   <div class="pricing">
     <div class="price-card" data-package-card="basic">
@@ -1187,7 +1187,8 @@ body.guest .floating-music.on span,body.opened .floating-music.on span{animation
         <li>لينك مشاركة واتساب</li>
         <li>من غير علامة مائية</li>
       </ul>
-      <button class="btn btn-ghost" type="button" data-package="basic">اختر الأساسية وكمّل دعوتك</button>
+      <a class="btn btn-wa" href="#" target="_blank" rel="noopener" data-order="basic">اطلب الأساسية على واتساب</a>
+      <button class="btn btn-ghost" type="button" style="margin-top:10px" data-package="basic">اختر الأساسية وكمّل دعوتك</button>
     </div>
     <div class="price-card gold" data-package-card="luxury">
       <span class="price-badge">الأكثر طلبًا</span>
@@ -1203,7 +1204,8 @@ body.guest .floating-music.on span,body.opened .floating-music.on span{animation
         <li>كارت طباعة بنفس هوية الدعوة</li>
         <li>معرض صور للمعازيم</li>
       </ul>
-      <button class="btn btn-gold" type="button" data-package="luxury">اختر المميزة وكمّل دعوتك</button>
+      <a class="btn btn-wa" href="#" target="_blank" rel="noopener" data-order="luxury">اطلب المميزة على واتساب</a>
+      <button class="btn btn-gold" type="button" style="margin-top:10px" data-package="luxury">اختر المميزة وكمّل دعوتك</button>
     </div>
     <div class="price-card" data-package-card="custom">
       <h3>دعوة مخصوصة</h3>
@@ -1216,13 +1218,13 @@ body.guest .floating-music.on span,body.opened .floating-music.on span{animation
         <li>مراجعتين قبل النسخة النهائية</li>
         <li>أولوية في التنفيذ</li>
       </ul>
-      <button class="btn btn-ghost" type="button" data-package="custom">اختر المخصوصة وكمّل دعوتك</button>
+      <a class="btn btn-wa" href="#" target="_blank" rel="noopener" data-order="custom">اطلب دعوة مخصوصة على واتساب</a>
+      <button class="btn btn-ghost" type="button" style="margin-top:10px" data-package="custom">اختر المخصوصة وكمّل دعوتك</button>
     </div>
   </div>
   <div class="launch-note">
-    <b>ملحوظة الإطلاق:</b> تفعيل الدفع الإلكتروني والنشر النهائي للدعوة لسه في مرحلة الإطلاق.
-    دلوقتي تقدر تختار باقتك وتصمّم وتجرّب دعوتك كاملة بالمعاينة المجانية،
-    وأول ما الدفع يفتح هنفعّل إزالة العلامة المائية والنشر على طول.
+    <b>الطلب سهل:</b> جرّب دعوتك كاملة مجانًا، وبعدين دوس زر الطلب على واتساب تحت الباقة اللي عجبتك.
+    هنتفق سوا على التفاصيل والدفع على واتساب، ودعوتك هتتعمل ليك من غير علامة مائية.
   </div>
   <div class="contact-card" id="contact">
     <h3>عندك سؤال أو عايز دعوة مخصوصة؟</h3>
@@ -1243,7 +1245,7 @@ body.guest .floating-music.on span,body.opened .floating-music.on span{animation
 <div class="modal-back" id="payModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
   <h3 id="payTitle">إزالة العلامة المائية</h3>
   <p id="payBody"></p>
-  <div class="row"><a class="btn btn-wa" href="https://wa.me/201113659914?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20Habivite%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%B9%D9%85%D9%84%20%D8%AF%D8%B9%D9%88%D8%A9%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9%20%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%AA%D9%8A%D8%8C%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1." target="_blank" rel="noopener">اسأل على واتساب</a><button class="btn btn-gold" id="payChoose" type="button">شوف الباقات واختر باقتك</button><button class="btn btn-ghost" id="payClose" type="button">كمّل المعاينة المجانية</button></div>
+  <div class="row"><a class="btn btn-wa" id="payWa" href="https://wa.me/201113659914?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20Habivite%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%B9%D9%85%D9%84%20%D8%AF%D8%B9%D9%88%D8%A9%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9%20%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%AA%D9%8A%D8%8C%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1." target="_blank" rel="noopener">اطلب التصميم ده على واتساب</a><button class="btn btn-gold" id="payChoose" type="button">شوف الباقات واختر باقتك</button><button class="btn btn-ghost" id="payClose" type="button">كمّل المعاينة المجانية</button></div>
 </div></div>
 
 <div class="modal-back" id="imgModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="imgTitle">
@@ -1325,6 +1327,51 @@ document.querySelectorAll("[data-package]").forEach(function(btn){
 var els={occGrid:$("occGrid"),rail:$("designRail"),grid:$("designGrid"),name1:$("name1"),name2:$("name2"),name1Label:$("name1Label"),name2Label:$("name2Label"),name2Field:$("name2Field"),date:$("dateInput"),time:$("timeInput"),venue:$("venueInput"),msg:$("msgInput"),phone:$("phoneInput"),qr:$("qrInput"),stage:$("stage"),countdown:$("countdown"),card:$("inviteCard"),wa:$("waBtn"),download:$("downloadBtn")};
 function design(){for(var i=0;i<DESIGNS.length;i++)if(DESIGNS[i].id===state.design)return DESIGNS[i];return DESIGNS[0]}
 function occasion(){return OCCASIONS[state.occasion]}
+
+/* ---- WhatsApp ordering: message built at tap time from current state.
+   No online payment; details and payment are agreed on WhatsApp.
+   Sample names/venue are never sent as if real: a field only counts
+   when the visitor typed in it and it does not match a sample. ---- */
+/*ORDER-LOGIC-START*/
+var orderTouched={};
+function orderDetails(){
+ var o=occasion(),samples=o.samples||[];
+ function clean(v){return String(v||"").trim()}
+ var n1=clean(els.name1.value),n2=clean(els.name2.value),venue=clean(els.venue.value);
+ var sampleNames=samples.some(function(x){return clean(x.n1)===n1&&clean(x.n2)===n2});
+ var sampleVenue=samples.some(function(x){return clean(x.venue)===venue});
+ return {
+  names:((orderTouched.name1||orderTouched.name2)&&!sampleNames)?joinedNames(state.occasion,n1,n2):"",
+  date:orderTouched.date?(els.date.value||""):"",
+  venue:(orderTouched.venue&&!sampleVenue)?venue:""
+ };
+}
+function orderMessage(pkg){
+ var det=orderDetails();
+ var price=pkg==="custom"?"تبدأ من "+fmtPrice(PRICES.custom.main):fmtPrice(priceFor(pkg));
+ return [
+  "أهلًا Habivite، عايز أطلب دعوة إلكترونية.",
+  "الباقة: "+PACKAGE_NAMES[pkg]+" — "+price,
+  "المناسبة: "+occasion().label,
+  "التصميم اللي عجبني: "+design().name,
+  "الأسماء: "+det.names,
+  "التاريخ: "+det.date,
+  "المكان: "+det.venue
+ ].join("\n");
+}
+/*ORDER-LOGIC-END*/
+[["name1",els.name1],["name2",els.name2],["date",els.date],["venue",els.venue]].forEach(function(pair){
+ ["input","change"].forEach(function(ev){pair[1].addEventListener(ev,function(){orderTouched[pair[0]]=true})});
+});
+function waOrderBase(){
+ var a=document.querySelector("#contact .btn-wa");
+ return a?a.href.split("?")[0]:"";
+}
+document.querySelectorAll("[data-order]").forEach(function(a){
+ function refresh(){a.href=waOrderBase()+"?text="+encodeURIComponent(orderMessage(a.getAttribute("data-order")))}
+ refresh();
+ a.addEventListener("click",refresh);
+});
 function isLatinName(v){v=String(v||"").trim();return /[A-Za-z]/.test(v)&&!/[\u0600-\u06FF]/.test(v)}
 function nameConnector(occKey,n1,n2){var en=isLatinName(n1)&&( !String(n2||"").trim()||isLatinName(n2));if(occKey==="baby")return en?"from":"من";return en?"&":"و"}
 function joinedNames(occKey,n1,n2){n1=String(n1||"").trim();n2=String(n2||"").trim();return n2?n1+" "+nameConnector(occKey,n1,n2)+" "+n2:n1}
@@ -2010,7 +2057,8 @@ $("unlockBtn").addEventListener("click",function(){
  var d=design(),tier=designTier(d);
  $("payBody").textContent="تصميم «"+d.name+"» ضمن "+(tier==="luxury"?"التصميمات المميزة":"تصميمات الباقة الأساسية")+
   "، وسعره "+fmtPrice(priceFor(tier))+" مرة واحدة للمناسبة"+(isLightOccasion()?" (سعر عيد الميلاد والسبوع الأخف)":"")+
-  ". تفعيل الدفع الإلكتروني والنشر النهائي لسه في مرحلة الإطلاق، فالمعاينة الكاملة مجانية دلوقتي بعلامة مائية — اختر باقتك وكمّل تصميمك، وأول ما الدفع يفتح العلامة هتتشال والدعوة هتتنشر.";
+  ". دوس زر واتساب واطلب التصميم ده، وهنتفق سوا على التفاصيل والدفع هناك، ودعوتك هتتعمل ليك من غير علامة مائية.";
+ $("payWa").href=waOrderBase()+"?text="+encodeURIComponent(orderMessage(tier));
  payModal.classList.add("open");
 });
 $("payClose").addEventListener("click",function(){payModal.classList.remove("open")});

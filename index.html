@@ -92,12 +92,16 @@ a{color:inherit}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 @media(max-width:940px){
   .hero{display:flex;flex-direction:column;gap:18px;padding-top:14px}
-  .stage-shell{order:1;width:100%}
+  .stage-shell{order:2;width:100%}
   .quick-cta{order:0;flex-direction:column;gap:9px}
   .quick-cta p{font-size:1.12rem;line-height:1.6}
-  .hero-copy{order:2;width:100%}
-  .hero-copy h1{font-size:2rem;text-align:center}
-  .hero-copy>p{text-align:center;margin-inline:auto}
+  .hero-copy{display:contents}
+  .hero-brand{display:none}
+  .hero-copy h1{order:1;width:100%;font-size:2rem;text-align:center}
+  .hero-copy>p{order:3;width:100%;text-align:center;margin-inline:auto}
+  .selected-box{order:4;width:100%;margin-top:0}
+  body.opened .hero-copy h1,body.opened .hero-copy>p{order:6}
+  body.opened .selected-box{order:7}
 }
 
 /* ---------- The stage ---------- */
@@ -223,6 +227,7 @@ a{color:inherit}
   background:repeating-linear-gradient(180deg,#f4e3ba 0 7px,#b98a45 7px 13px,#6e4d1c 13px 18px);
   box-shadow:0 0 14px rgba(227,197,140,.55)}
 .curtain-left::after{right:0;border-left:2px solid rgba(0,0,0,.45)}
+.stage[data-phase="closed"] .curtain-panel::after{-webkit-mask-image:linear-gradient(180deg,#000 0 10%,transparent 17% 47%,#000 55% 100%);mask-image:linear-gradient(180deg,#000 0 10%,transparent 17% 47%,#000 55% 100%)}
 .curtain-right::after{left:0;border-right:2px solid rgba(0,0,0,.45)}
 .curtain-panel::before{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;
   background:repeating-linear-gradient(90deg,#e3c58c 0 3px,transparent 3px 9px);opacity:.8}
@@ -269,7 +274,7 @@ a{color:inherit}
 .basmala{font-family:"Amiri",serif;font-weight:700;font-size:1.72rem;line-height:2.15;color:#4a0f1d;letter-spacing:0}
 .blessing-rule{display:flex;align-items:center;gap:12px;width:62%;margin:18px auto;color:#b98a45}
 .blessing-rule::before,.blessing-rule::after{content:"";flex:1;height:1px;background:currentColor}
-.dua{font-family:"Amiri",serif;font-size:1.42rem;line-height:2.25;color:#571d28;letter-spacing:0}
+.dua{font-family:"Amiri",serif;font-size:1.34rem;line-height:2.25;color:#571d28;letter-spacing:0}
 .line-en{font-family:"Cinzel",serif;font-size:.62rem;line-height:1.65;letter-spacing:.14em;text-transform:uppercase;color:#8a6a45;margin-top:5px}
 .blessing-card .line-en{margin-top:20px;text-transform:none;letter-spacing:.06em;font-size:.72rem}
 .line-details-card{padding:38px 24px 30px;min-height:500px;display:flex;flex-direction:column;justify-content:center}
@@ -286,7 +291,7 @@ a{color:inherit}
 .line-names .latin-name{font-size:1.22em;line-height:1.18}
 .line-ar{font-family:"Amiri",serif;font-weight:700;font-size:1.25rem;line-height:1.85;color:#571d28;letter-spacing:0}
 .line-venue-en{font-family:"Cinzel",serif;font-size:.82rem;line-height:1.7;letter-spacing:.06em;color:#571d28}
-@media(max-width:430px){.blessing-layer,.line-details-layer{padding:72px 38px 58px}.line-details-card{min-height:478px;padding:32px 18px 24px}.basmala{font-size:1.28rem}.dua{font-size:1.28rem}.line-ar{font-size:1.13rem}}
+@media(max-width:430px){.blessing-layer,.line-details-layer{padding:72px 38px 58px}.line-details-card{min-height:478px;padding:32px 18px 24px}.basmala{font-size:1.28rem}.dua{font-size:1.22rem;line-height:2.1}.line-ar{font-size:1.13rem}}
 @media(prefers-reduced-motion:reduce){.blessing-layer,.line-details-layer,.line-step{transition:none}}
 
 /* intermediate embossed reveal */
@@ -347,6 +352,7 @@ a{color:inherit}
 .map-btn:hover{filter:brightness(1.18)}
 .stage.light .map-btn{background:rgba(255,250,242,.72);color:#5b2731}
 .map-btn[hidden],.rsvp-jump[hidden]{display:none!important}
+.gold-ic{display:inline-flex;vertical-align:-3px;color:var(--gold);margin-inline-end:7px}.gold-ic svg{width:18px;height:18px}.map-btn svg{width:17px;height:17px;color:var(--gold);flex:0 0 auto}
 .rsvp-jump{margin-top:20px}
 .cover-photo{display:none;width:132px;height:132px;border-radius:50%;overflow:hidden;border:3px solid var(--accent);box-shadow:0 18px 38px rgba(0,0,0,.38);margin:18px auto 2px}
 .cover-photo.show{display:block}
@@ -597,8 +603,8 @@ a{color:inherit}
           <div class="blessing-orn" aria-hidden="true">❦</div>
           <div class="basmala" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
           <div class="blessing-rule"><span aria-hidden="true">♥</span></div>
-          <div class="dua" dir="rtl" lang="ar">اللهم بارك لنا وبارك علينا واجمع بينا في خير</div>
-          <div class="line-en" dir="ltr">May God bless us and bring us together in goodness</div>
+          <div class="dua" dir="rtl" lang="ar">اللهم بارك لنا وبارك علينا<br />واجمع بينا في خير</div>
+          <div class="line-en" dir="ltr">May God bless us, bless upon us, and bring us together in goodness</div>
         </div>
       </div>
 
@@ -639,11 +645,11 @@ a{color:inherit}
           <p class="will-take">will take place at</p>
           <div class="big-time sync-time"></div>
           <div class="detail-list">
-            <div class="detail-row">📅 <span class="sync-date">—</span></div>
-            <div class="detail-row">📍 <span class="sync-venue"></span></div>
-            <div class="detail-row">⏳ <span class="sync-count">—</span></div>
+            <div class="detail-row"><span class="gold-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span><span class="sync-date">—</span></div>
+            <div class="detail-row"><span class="gold-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="sync-venue"></span></div>
+            <div class="detail-row"><span class="gold-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M7 3h10M7 21h10M8.5 3v3.2L12 10l3.5-3.8V3M8.5 21v-3.2L12 14l3.5 3.8V21"/></svg></span><span class="sync-count">—</span></div>
           </div>
-          <a class="map-btn" id="mapBtn" href="#" target="_blank" rel="noopener" hidden>📍 Open in Maps</a>
+          <a class="map-btn" id="mapBtn" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg>Open in Maps</a>
           <div class="qr-box" id="qrBox"><div id="qrCode"></div></div>
           <div class="qr-cap" id="qrCap" style="display:none">Scan for the location</div>
         </article>
@@ -695,11 +701,11 @@ a{color:inherit}
       <h2>The Big Day</h2>
       <p class="flow-names"><span class="sync-name1"></span> <span class="sync-amp">&amp;</span> <span class="sync-name2"></span></p>
       <div class="flow-details">
-        <p>📅 <span class="sync-date">—</span></p>
-        <p>🕖 <span class="sync-time"></span></p>
-        <p>📍 <span class="sync-venue"></span></p>
+        <p><span class="gold-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span><span class="sync-date">—</span></p>
+        <p><span class="gold-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="sync-time"></span></p>
+        <p><span class="gold-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="sync-venue"></span></p>
       </div>
-      <a class="map-btn flow-map" id="flowMapBtn" href="#" target="_blank" rel="noopener" hidden>📍 Get Directions</a>
+      <a class="map-btn flow-map" id="flowMapBtn" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.4"/></svg>Get Directions</a>
     </section>
     <section class="flow-card reveal-section" id="flowNote" aria-label="A note for you">
       <div class="flow-ornament sync-rule-symbol" aria-hidden="true">♥</div>
@@ -725,7 +731,7 @@ a{color:inherit}
       <textarea id="rsvpDedication" maxlength="500" placeholder="كلمة حلوة لصاحب المناسبة…"></textarea>
     </div>
     <p class="rsvp-error" id="rsvpError" aria-live="polite"></p>
-    <button class="btn btn-wa rsvp-send" id="rsvpSend" type="button">ابعت على واتساب</button>
+    <button class="btn btn-gold rsvp-send" id="rsvpSend" type="button">ابعت على واتساب</button>
     <p class="rsvp-note" id="rsvpNote">الزرار هيفتح واتساب برسالة جاهزة تبعتها لصاحب المناسبة. الرسالة مش بتتخزن في Habivite ولا بتظهر لباقي الضيوف.</p>
   </section>
   <section class="flow-card guest-thanks reveal-section" aria-label="Thank you">
@@ -776,15 +782,15 @@ a{color:inherit}
 .design-card:hover{transform:translateY(-3px)}
 .design-card.active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(227,197,140,.28),0 20px 44px rgba(0,0,0,.42)}
 .design-card .thumb{position:relative;aspect-ratio:3/4;overflow:hidden}
-.thumb-invite{position:absolute;z-index:1;inset:8% 14% 15%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12% 8% 8%;text-align:center;font-family:"Amiri",serif;border:1.5px solid var(--t-accent);border-radius:130px 130px 12px 12px;background:rgba(8,2,5,.38);box-shadow:inset 0 0 0 5px rgba(8,2,5,.14),0 18px 36px rgba(0,0,0,.35);color:var(--t-ink)}
+.thumb-invite{position:absolute;z-index:1;overflow:hidden;inset:8% 14% 15%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12% 8% 8%;text-align:center;font-family:"Amiri",serif;border:1.5px solid var(--t-accent);border-radius:130px 130px 12px 12px;background:rgba(8,2,5,.38);box-shadow:inset 0 0 0 5px rgba(8,2,5,.14),0 18px 36px rgba(0,0,0,.35);color:var(--t-ink)}
 .thumb-invite.light{background:rgba(255,250,242,.58);box-shadow:inset 0 0 0 5px rgba(255,250,242,.2),0 18px 36px rgba(90,45,35,.22)}
 .thumb-invite .ti-orn{color:var(--t-accent);font-size:1.05rem;line-height:1.2}
 .thumb-invite .ti-occ{font-family:"Aref Ruqaa",serif;color:var(--t-accent);font-size:1.18rem;line-height:1.55}
-.thumb-invite .ti-names{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:1.55rem;line-height:1.65;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+.thumb-invite .ti-names{max-width:100%;overflow-wrap:break-word;font-family:"Aref Ruqaa",serif;font-weight:700;font-size:1.55rem;line-height:1.65;text-shadow:0 3px 18px rgba(0,0,0,.35)}
 .thumb-invite.light .ti-names{text-shadow:none}
 .thumb-invite .ti-names .amp{display:block;font-size:.78rem;color:var(--t-accent);line-height:1.1}
 .thumb-invite .ti-date{font-size:.86rem;line-height:1.6;opacity:.92}
-@media(max-width:540px){.thumb-invite{inset:7% 11% 16%}.thumb-invite .ti-names{font-size:1rem}.thumb-invite .ti-occ{font-size:.84rem}.thumb-invite .ti-date{font-size:.64rem}}
+@media(max-width:540px){.thumb-invite{inset:6% 8% 15%;padding:13% 5% 6%}.thumb-invite .ti-orn{font-size:.85rem}.thumb-invite .ti-names{font-size:.88rem;line-height:1.45}.thumb-invite .ti-names .amp{font-size:.66rem}.thumb-invite .ti-occ{font-size:.76rem;line-height:1.45}.thumb-invite .ti-date{font-size:.58rem;line-height:1.45}}
 .design-card .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
 .design-card:hover .thumb img{transform:scale(1.06)}
 .design-card .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 78%,rgba(5,1,3,.78))}
@@ -960,11 +966,11 @@ body.opened .guest-actions:not([hidden]){order:3;grid-column:1/-1;justify-self:c
 .guest-actions h2{font-family:"Aref Ruqaa",serif;margin:0;color:#fff8ec;text-align:center;font-size:1.65rem;line-height:1.6}
 .guest-actions-intro{color:var(--muted);text-align:center;margin:2px 0 16px}
 .guest-actions .field{margin-top:13px}
-.rsvp-choices{border:0;padding:0;margin:15px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rsvp-choices{border:0;padding:0;margin:15px 0 0;margin-inline:0;min-inline-size:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rsvp-choices legend{font-weight:800;margin-bottom:7px}
-.rsvp-choices label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;background:rgba(5,1,3,.35);font-weight:800;cursor:pointer}
+.rsvp-choices label{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;background:rgba(5,1,3,.35);font-weight:800;cursor:pointer}
 .rsvp-choices label:has(input:checked){border-color:var(--gold);background:rgba(227,197,140,.14)}
-.rsvp-choices input{accent-color:var(--gold2);width:18px;height:18px;flex:0 0 auto}
+.rsvp-choices input{accent-color:var(--gold2);width:18px;height:18px;flex:0 0 auto;margin:0}
 .rsvp-error{min-height:1.5em;margin:8px 0 2px;color:#ffb4b4;font-weight:800;font-size:.9rem}
 .rsvp-send{width:100%;margin-top:4px}
 .rsvp-note{color:var(--muted);font-size:.84rem;text-align:center;margin:10px 0 0}

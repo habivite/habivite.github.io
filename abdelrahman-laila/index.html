@@ -1026,6 +1026,45 @@ body.past-stage .floating-music{display:grid;place-items:center;position:fixed;z
 body.guest .floating-music.on,body.opened .floating-music.on{background:linear-gradient(135deg,#ecd29c,#b98a45);color:#2a1608}
 body.guest .floating-music.on span,body.opened .floating-music.on span{animation:musicPulse 1.6s ease-in-out infinite}
 @keyframes musicPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+/* ---------- guest invitation: the invitation IS the screen ---------- */
+body.guest{background:#08030a}
+body.guest .topnav{display:none!important}
+body.guest .wrap{max-width:none;padding:0}
+body.guest .hero{display:block;padding:0;gap:0}
+body.guest .stage-shell{display:block;width:100%}
+body.guest .stage{width:100%;max-width:none;height:100svh;min-height:100svh;border-radius:0;box-shadow:none;animation:guestStageIn 1.15s cubic-bezier(.22,1,.36,1) both}
+body.guest .stage-top{padding-top:calc(14px + env(safe-area-inset-top))}
+body.guest .stage .closed-layer{padding:calc(78px + env(safe-area-inset-top)) 24px calc(54px + env(safe-area-inset-bottom))}
+body.guest .stage .page-nav{bottom:calc(20px + env(safe-area-inset-bottom))}
+body.guest .stage[data-phase="final"] .page{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+body.guest .stage .stage-scroll-cue{bottom:calc(84px + env(safe-area-inset-bottom))}
+body.guest .stage.scroll-hidden .stage-scroll-cue{display:none}
+body.guest .page[data-page="0"] .venue{max-width:min(300px,100%)}
+body.guest .guest-flow,body.guest .guest-thanks,body.guest .guest-actions{width:100%;max-width:none}
+body.guest .guest-flow{gap:0}
+body.guest .scroll-hint{padding:20px 0 6px;margin:0}
+body.guest .flow-card{border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:44px 22px;box-shadow:none}
+body.guest .flow-card+.flow-card{border-top:1px solid rgba(227,197,140,.16)}
+body.guest.opened .guest-actions:not([hidden]){width:100%;max-width:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:44px 22px;box-shadow:none}
+body.guest .guest-thanks{border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:46px 22px}
+body.guest .guest-bar{padding:34px 22px calc(38px + env(safe-area-inset-bottom));border-top:1px solid rgba(227,197,140,.16)}
+@keyframes guestStageIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@keyframes guestRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+body.guest .stage[data-phase="final"] .page.active>*{animation:guestRise .95s cubic-bezier(.22,1,.36,1) both}
+body.guest .stage[data-phase="final"] .page.active>*:nth-child(1){animation-delay:.06s}
+body.guest .stage[data-phase="final"] .page.active>*:nth-child(2){animation-delay:.13s}
+body.guest .stage[data-phase="final"] .page.active>*:nth-child(3){animation-delay:.2s}
+body.guest .stage[data-phase="final"] .page.active>*:nth-child(4){animation-delay:.27s}
+body.guest .stage[data-phase="final"] .page.active>*:nth-child(5){animation-delay:.34s}
+body.guest .stage[data-phase="final"] .page.active>*:nth-child(6){animation-delay:.41s}
+body.guest .stage[data-phase="final"] .page.active>*:nth-child(7){animation-delay:.48s}
+body.guest .stage[data-phase="final"] .page.active>*:nth-child(8){animation-delay:.55s}
+@media(prefers-reduced-motion:reduce){body.guest .stage,body.guest .stage[data-phase="final"] .page.active>*{animation:none!important}}
+/* On a wide screen the invitation keeps phone proportions in a centred column */
+@media(min-width:760px){
+ body.guest .wrap{max-width:560px;margin:0 auto;padding:0}
+ body.guest .stage{height:min(100svh,980px)}
+}
 .rsvp-demo{margin:0 0 6px;text-align:center;font-weight:800;color:var(--gold);border:1px dashed var(--line);border-radius:999px;padding:6px 14px}
 .rsvp-error.success{color:#9fe8b4}
 @media(max-width:940px){.guest-flow{order:2}.guest-actions{order:3}.guest-thanks{order:4}.hero-copy{order:5!important}}

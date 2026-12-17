@@ -1066,6 +1066,37 @@ body.guest .stage[data-phase="final"] .page.active>*:nth-child(5){animation-dela
 body.guest .stage[data-phase="final"] .page.active>*:nth-child(6){animation-delay:.41s}
 body.guest .stage[data-phase="final"] .page.active>*:nth-child(7){animation-delay:.48s}
 body.guest .stage[data-phase="final"] .page.active>*:nth-child(8){animation-delay:.55s}
+
+/* client invitation: full-screen portrait envelope, burgundy lace + gold seal */
+body.guest .closed-layer{padding:0;justify-content:flex-start}
+body.guest .envelope{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;filter:none}
+body.guest .env-back{border-radius:0;background:
+ radial-gradient(120% 70% at 50% 0%,rgba(255,214,190,.14),transparent 55%),
+ linear-gradient(165deg,#5d1226,#3d0a17 55%,#2a060f)}
+body.guest .env-back::after{content:"";position:absolute;inset:14px;border:1px solid rgba(227,197,140,.35);border-radius:18px;pointer-events:none}
+body.guest .env-pocket{border-radius:0;clip-path:polygon(0 30%,50% 58%,100% 30%,100% 100%,0 100%);
+ background:
+  radial-gradient(circle at 12% 88%,rgba(255,190,200,.16) 0 42px,transparent 70px),
+  radial-gradient(circle at 88% 88%,rgba(255,190,200,.16) 0 42px,transparent 70px),
+  linear-gradient(180deg,rgba(255,255,255,.06),transparent 30%),
+  url("/assets/image-01-8021002b05.webp") center/cover no-repeat;
+ background-blend-mode:screen,normal}
+body.guest .env-pocket::before,body.guest .env-pocket::after{top:30%;width:58%;height:2px;background:repeating-linear-gradient(90deg,rgba(227,197,140,.75) 0 7px,transparent 7px 13px)}
+body.guest .env-pocket::before{transform:rotate(29deg)}
+body.guest .env-pocket::after{transform:rotate(-29deg)}
+body.guest .env-flap{height:58%;border-radius:0;clip-path:polygon(0 0,100% 0,50% 100%);
+ background:
+  radial-gradient(90% 60% at 50% 0%,rgba(255,220,200,.16),transparent 60%),
+  linear-gradient(180deg,#6d1830,#47101f 70%,#380b18)}
+body.guest .env-flap::after{content:"";position:absolute;inset:16px 16px 26%;border:1px solid rgba(227,197,140,.4);border-bottom:none;border-radius:16px 16px 0 0;pointer-events:none}
+body.guest .env-letter{inset:8% 7%;border-radius:14px}
+body.guest .envelope .seal{top:56%;width:96px;height:96px;min-height:96px;font-size:1.08rem;color:#4a2c07;
+ background:radial-gradient(circle at 32% 24%,#fff3cf 0,#f3d68b 34%,#c99b45 62%,#8a5f1d 100%);
+ box-shadow:0 18px 34px rgba(0,0,0,.5),inset 0 2px 5px rgba(255,255,255,.65),inset 0 -9px 15px rgba(90,55,5,.45)}
+body.guest .closed-intro{position:relative;z-index:8;margin:calc(64px + env(safe-area-inset-top)) 16px 0}
+body.guest .tap-hint{position:absolute;z-index:8;left:0;right:0;bottom:calc(44px + env(safe-area-inset-bottom));margin:0}
+body.guest .stage-brand{position:absolute;z-index:8;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));margin:0;text-align:center}
+
 @media(prefers-reduced-motion:reduce){body.guest .stage,body.guest .stage[data-phase="final"] .page.active>*{animation:none!important}}
 /* On a wide screen the invitation keeps phone proportions in a centred column */
 @media(min-width:760px){

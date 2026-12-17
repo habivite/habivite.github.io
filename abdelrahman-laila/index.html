@@ -27,7 +27,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/cinzel-700.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/fonts/tajawal-400.woff2" crossorigin />
 <link rel="preload" as="image" href="photo.jpg" fetchpriority="high" />
-<link rel="preload" as="audio" href="/assets/zaffa-long-abdelrahman-laila.mp3" />
+<link rel="preload" as="audio" href="/assets/zaffa-light-abdelrahman-laila.mp3" />
 <style>
 @font-face{font-family:"Aref Ruqaa";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/aref-ruqaa-400.woff2") format("woff2")}
 @font-face{font-family:"Aref Ruqaa";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/aref-ruqaa-700.woff2") format("woff2")}
@@ -1371,7 +1371,7 @@ var OCCASIONS={
 };
 
 var DESIGNS=[
- {id:"velvet",occ:["engagement","wedding","katb"],name:"المخمل العنابي",desc:"تصميم البطل: ستارة مخمل، كارت بسملة ودعاء، وبعدين التفاصيل بتظهر سطر سطر.",bg:"/assets/image-01-8021002b05.webp",final:"/assets/image-03-2f6efc41a8.webp",paper:"#f7f0df",paper2:"#e2d3b8",seal:"#7c1d33",seal2:"#3d0a17",accent:"#e3c58c",ink:"#fff8ec",light:false,motion:"seal",motionLabel:"ستارة وبركة وتفاصيل سطر سطر",trans:"fade",music:"/assets/zaffa-long-abdelrahman-laila.mp3",musicLabel:"موسيقى زفة",track:"Zaffa",paid:true},
+ {id:"velvet",occ:["engagement","wedding","katb"],name:"المخمل العنابي",desc:"تصميم البطل: ستارة مخمل، كارت بسملة ودعاء، وبعدين التفاصيل بتظهر سطر سطر.",bg:"/assets/image-01-8021002b05.webp",final:"/assets/image-03-2f6efc41a8.webp",paper:"#f7f0df",paper2:"#e2d3b8",seal:"#7c1d33",seal2:"#3d0a17",accent:"#e3c58c",ink:"#fff8ec",light:false,motion:"seal",motionLabel:"ستارة وبركة وتفاصيل سطر سطر",trans:"fade",music:"/assets/zaffa-light-abdelrahman-laila.mp3",musicLabel:"موسيقى زفة",track:"Zaffa",paid:true},
  {id:"navy",occ:["wedding"],name:"الكحلي الملكي",desc:"مخمل كحلي وورد أزرق وعاجي، أبواب قصر بتتفتح على الدعوة، ومعاه طقم مطبوع كامل.",bg:"/assets/image-05-a8ed9d8a5b.webp",final:"/assets/image-05-a8ed9d8a5b.webp",paper:"#eef1f6",paper2:"#cdd8ea",seal:"#1b315c",seal2:"#081426",accent:"#d9c08a",ink:"#f7f2e4",light:false,motion:"doors",motionLabel:"أبواب قصر بتتفتح",trans:"doors",music:"/assets/audio-06-87e1557162.mp3",musicLabel:"بيانو ووتريات للزفاف",track:"Candlelit Vows (bgm-000676)",paid:true},
  {id:"emerald",occ:["katb","wedding"],name:"حديقة الزمرد",desc:"مخمل زمردي وورد عاجي وورق ذهبي، ستارة مسرح بتتفتح بهدوء على المشهد.",bg:"/assets/image-07-a8b3c9a7f4.webp",final:"/assets/image-07-a8b3c9a7f4.webp",paper:"#f3efe2",paper2:"#d8dfc9",seal:"#0d4a3a",seal2:"#04241c",accent:"#e6c87a",ink:"#fbf6e9",light:false,motion:"curtain",motionLabel:"ستارة زمرد بتتفتح",trans:"swing",music:"/assets/audio-08-bc5672cc46.mp3",musicLabel:"بيانو دافئ ووتريات",track:"Tender Hearts Unfold (bgm-000853)",paid:true},
  {id:"blush",occ:["engagement","birthday","baby"],name:"حرير وردي",desc:"حرير وردي ناعم وبيوني ولؤلؤ، ظهور هادي زي نسمة صباح وخط رقيق.",bg:"/assets/image-09-0885daec80.webp",final:"/assets/image-09-0885daec80.webp",paper:"#fff8f3",paper2:"#f2d7cf",seal:"#b76e79",seal2:"#7c3f4c",accent:"#9a4a5a",ink:"#5b2731",light:true,motion:"fade",motionLabel:"ظهور ناعم وذوبان",trans:"fade",music:"/assets/audio-10-faa5c98f91.mp3",musicLabel:"رقصة هادية بالوتريات",track:"Slow Dance in Strings (bgm-001008)",paid:false},
@@ -1959,6 +1959,7 @@ function stopMusic(){
 /* keep the zaffa playing continuously until the guest stops it */
 audio.loop=true;
 audio.addEventListener("ended",function(){if(musicWanted){audio.currentTime=0;var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){})}});
+audio.addEventListener("error",function(){if(musicWanted&&musicOn){setTimeout(function(){if(musicWanted&&musicOn){audio.load();var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){})}},600)}});
 audio.addEventListener("pause",function(){if(musicWanted&&musicOn&&!document.hidden){setTimeout(function(){if(musicWanted&&musicOn&&audio.paused){var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){})}},350)}});
 setInterval(function(){if(musicWanted&&musicOn&&audio.paused&&!document.hidden){audio.volume=musicVolume;var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){})}},1000);
 document.addEventListener("touchstart",function(){if(musicWanted&&musicOn&&audio.paused){audio.volume=musicVolume;var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){})}},{passive:true});

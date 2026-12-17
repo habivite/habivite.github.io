@@ -694,7 +694,7 @@ a{color:inherit}
         <div class="dots" id="pageDots" aria-label="تنقل بين الصفحات"></div>
         <button class="nav-btn" id="nextPage" type="button" aria-label="الصفحة اللي بعدها">‹</button>
       </div>
-      <audio id="musicAudio" loop preload="none"></audio>
+      <audio id="musicAudio" loop preload="auto"></audio>
     </div>
   </div>
   <div class="guest-flow" id="guestFlow">
@@ -1956,6 +1956,10 @@ function stopMusic(){
  musicWanted=false;musicOn=false;setMusicUI();
  fadeTo(0,900,function(){audio.pause()});
 }
+/* keep the zaffa playing continuously until the guest stops it */
+audio.loop=true;
+audio.addEventListener("ended",function(){if(musicWanted){audio.currentTime=0;var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){})}});
+audio.addEventListener("pause",function(){if(musicWanted&&musicOn&&!document.hidden){setTimeout(function(){if(musicWanted&&musicOn&&audio.paused){var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){})}},350)}});
 $("musicBtn").addEventListener("click",function(){musicOn?stopMusic():startMusic()});
 $("floatingMusic").addEventListener("click",function(){musicOn?stopMusic():startMusic()});
 $("musicPreview").addEventListener("click",function(){musicOn?stopMusic():startMusic()});

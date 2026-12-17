@@ -1950,7 +1950,7 @@ function startMusic(){
  if(audio.getAttribute("data-src")!==src){audio.src=src;audio.setAttribute("data-src",src);audio.volume=0}
  var pr=audio.play();
  if(pr&&pr.catch)pr.catch(function(){musicOn=false;setMusicUI()});
- musicOn=true;setMusicUI();fadeTo(musicVolume,2600);
+ musicOn=true;setMusicUI();clearInterval(fadeTimer);audio.volume=musicVolume;
 }
 function stopMusic(){
  musicWanted=false;musicOn=false;setMusicUI();
@@ -1960,6 +1960,8 @@ function stopMusic(){
 audio.loop=true;
 audio.addEventListener("ended",function(){if(musicWanted){audio.currentTime=0;var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){})}});
 audio.addEventListener("pause",function(){if(musicWanted&&musicOn&&!document.hidden){setTimeout(function(){if(musicWanted&&musicOn&&audio.paused){var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){})}},350)}});
+setInterval(function(){if(musicWanted&&musicOn&&audio.paused&&!document.hidden){audio.volume=musicVolume;var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){})}},1000);
+document.addEventListener("touchstart",function(){if(musicWanted&&musicOn&&audio.paused){audio.volume=musicVolume;var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){})}},{passive:true});
 $("musicBtn").addEventListener("click",function(){musicOn?stopMusic():startMusic()});
 $("floatingMusic").addEventListener("click",function(){musicOn?stopMusic():startMusic()});
 $("musicPreview").addEventListener("click",function(){musicOn?stopMusic():startMusic()});

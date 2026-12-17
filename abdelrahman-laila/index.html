@@ -1035,6 +1035,13 @@ body.guest .stage-shell{display:block;width:100%}
 body.guest .stage{width:100%;max-width:none;height:100svh;min-height:100svh;border-radius:0;box-shadow:none;animation:guestStageIn 1.15s cubic-bezier(.22,1,.36,1) both}
 body.guest .stage-top{padding-top:calc(14px + env(safe-area-inset-top))}
 body.guest .stage .closed-layer{padding:calc(78px + env(safe-area-inset-top)) 24px calc(54px + env(safe-area-inset-bottom))}
+/* client invitation: envelope fills the screen */
+body.guest .closed-layer{padding:calc(56px + env(safe-area-inset-top)) 12px calc(34px + env(safe-area-inset-bottom));justify-content:center}
+body.guest .closed-intro{margin-bottom:18px}
+body.guest .closed-names{font-size:clamp(2.4rem,11vw,3.4rem);max-width:94vw}
+body.guest .envelope{width:min(540px,96vw);height:min(58svh,600px);aspect-ratio:auto}
+body.guest .envelope .seal{width:78px;height:78px;min-height:78px;font-size:1rem}
+body.guest .tap-hint{margin-top:20px}
 body.guest .stage .page-nav{bottom:calc(20px + env(safe-area-inset-bottom))}
 body.guest .stage[data-phase="final"] .page{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 body.guest .stage .stage-scroll-cue{bottom:calc(84px + env(safe-area-inset-bottom))}

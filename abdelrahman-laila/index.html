@@ -27,6 +27,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/cinzel-700.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/fonts/tajawal-400.woff2" crossorigin />
 <link rel="preload" as="image" href="photo.jpg" fetchpriority="high" />
+<link rel="preload" as="audio" href="/assets/audio-04-f61f7b9c33.mp3" />
 <style>
 @font-face{font-family:"Aref Ruqaa";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/aref-ruqaa-400.woff2") format("woff2")}
 @font-face{font-family:"Aref Ruqaa";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/aref-ruqaa-700.woff2") format("woff2")}
@@ -1097,6 +1098,19 @@ body.guest .closed-intro{position:relative;z-index:8;margin:calc(64px + env(safe
 body.guest .tap-hint{position:absolute;z-index:8;left:0;right:0;bottom:calc(44px + env(safe-area-inset-bottom));margin:0}
 body.guest .stage-brand{position:absolute;z-index:8;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));margin:0;text-align:center}
 
+
+/* client invitation: whole envelope visible + smoother opening */
+body.guest .envelope{inset:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));width:auto;height:auto;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(227,197,140,.35);will-change:transform,opacity;transform:translateZ(0)}
+body.guest .env-back,body.guest .env-pocket,body.guest .env-flap{backface-visibility:hidden;will-change:transform,opacity}
+body.guest .closed-layer{transition:opacity 1.7s cubic-bezier(.22,1,.36,1),transform 1.7s cubic-bezier(.22,1,.36,1)}
+body.guest .stage[data-phase="reveal"] .closed-layer,body.guest .stage[data-phase="final"] .closed-layer,body.guest .stage[data-phase="blessing"] .closed-layer,body.guest .stage[data-phase="details"] .closed-layer{filter:none;transform:scale(1.015)}
+body.guest .env-flap{transition:transform 1.9s cubic-bezier(.22,1,.36,1),z-index 0s .95s}
+body.guest .env-letter{transition:transform 2s cubic-bezier(.22,1,.36,1) .65s,opacity .9s ease .6s;will-change:transform,opacity}
+body.guest .envelope .seal{transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .8s ease}
+body.guest .curtain-panel{transition:transform 2.2s cubic-bezier(.65,0,.18,1) .45s}
+body.guest .closed-intro{margin-top:calc(52px + env(safe-area-inset-top))}
+body.guest .fall-piece{will-change:transform,opacity}
+
 @media(prefers-reduced-motion:reduce){body.guest .stage,body.guest .stage[data-phase="final"] .page.active>*{animation:none!important}}
 /* On a wide screen the invitation keeps phone proportions in a centred column */
 @media(min-width:760px){
@@ -1710,9 +1724,9 @@ if("IntersectionObserver" in window&&!reduced){
 var fallTimer=null;
 function spawnFall(){
  if(reduced)return;
- var layer=$("fallLayer");layer.innerHTML="";clearTimeout(fallTimer);
+ var layer=$("fallLayer");if(layer.children.length)return;clearTimeout(fallTimer);
  var stars=state.occasion==="birthday"||state.occasion==="baby";
- var count=window.innerWidth<520?20:28;
+ var count=window.innerWidth<520?14:22;
  for(var i=0;i<count;i++){
   var piece=document.createElement("span");
   piece.className="fall-piece "+(stars?"star":("petal"+(i%4===0?" gold":"")));

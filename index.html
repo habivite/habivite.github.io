@@ -1038,7 +1038,7 @@ body.guest .stage .closed-layer{padding:calc(78px + env(safe-area-inset-top)) 24
 body.guest .stage .page-nav{bottom:calc(20px + env(safe-area-inset-bottom))}
 body.guest .stage[data-phase="final"] .page{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 body.guest .stage .stage-scroll-cue{bottom:calc(84px + env(safe-area-inset-bottom))}
-body.guest .stage.scroll-hidden .stage-scroll-cue{display:none}
+.stage.scroll-hidden .stage-scroll-cue{display:none!important}
 body.guest .page[data-page="0"] .venue{max-width:min(300px,100%)}
 body.guest .guest-flow,body.guest .guest-thanks,body.guest .guest-actions{width:100%;max-width:none}
 body.guest .guest-flow{gap:0}
@@ -1944,6 +1944,11 @@ var timers=[];
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function setPhase(p){state.phase=p;els.stage.setAttribute("data-phase",p)}
+function updateScrollCue(){
+ var flow=$("guestFlow");
+ var flowReached=!!flow&&flow.getBoundingClientRect().top<window.innerHeight*0.75;
+ els.stage.classList.toggle("scroll-hidden",state.page!==0||flowReached);
+}
 function setPage(n){
  state.page=Math.max(0,Math.min(3,n));
  var pages=document.querySelectorAll(".page");
@@ -1955,6 +1960,7 @@ function setPage(n){
  var dots=$("pageDots").querySelectorAll("button");
  dots.forEach(function(dt,i){dt.classList.toggle("active",i===state.page)});
  $("prevPage").disabled=state.page===0;$("nextPage").disabled=state.page===3;
+ updateScrollCue();
 }
 for(var di=0;di<4;di++){(function(idx){
  var dot=document.createElement("button");dot.type="button";dot.setAttribute("aria-label","صفحة "+arDigits(idx+1));
@@ -2016,7 +2022,9 @@ function playExperience(silent){
  spawnFall();
 }
 $("replayBtn").addEventListener("click",function(){playExperience(false)});
-$("stageScrollCue").addEventListener("click",function(){$("guestFlow").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})});
+$("stageScrollCue").addEventListener("click",function(){els.stage.classList.add("scroll-hidden");$("guestFlow").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})});
+window.addEventListener("scroll",updateScrollCue,{passive:true});
+window.addEventListener("resize",updateScrollCue);
 function openFromCta(){
  if(musicWanted)startMusic();
  els.stage.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});

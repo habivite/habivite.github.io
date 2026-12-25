@@ -814,6 +814,8 @@ a{color:inherit}
 .design-card .thumb b{position:absolute;z-index:2;bottom:8px;inset-inline-start:18px;font-family:"Aref Ruqaa","Amiri",Georgia,serif;font-size:1.05rem;padding-inline:4px;color:#fff8ec;text-shadow:0 3px 16px rgba(0,0,0,.7)}
 .design-card .meta{padding:12px 14px 14px}
 .design-card .meta p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.65;min-height:2.9em}
+.design-card .try-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:11px 16px;border-radius:999px;background:linear-gradient(135deg,#ecd29c,#b98a45);color:#2a1608;font-weight:800;font-size:.95rem}
+.design-card:hover .try-btn{filter:brightness(1.07)}
 .design-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .design-tags span{font-size:.74rem;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:#f3e7d3}
 .tag-free{color:#7ee2a8!important}.tag-gold{color:var(--gold)!important}
@@ -1077,7 +1079,7 @@ body.guest .stage[data-phase="final"] .page.active>*:nth-child(8){animation-dela
 <section class="section" id="designs" aria-label="كل التصميمات">
   <div class="section-head">
     <h2 id="designHeadTitle">تصميمات الخطوبة</h2>
-    <p id="designHeadDesc">كل مناسبة ليها شكل كارت وتصميمات خاصة بيها، وكل تصميم له حركة فتح وموسيقى. دوس على أي تصميم وهيتعاد المشهد من الأول فوق عشان تشوفه بنفسك.</p>
+    <p id="designHeadDesc">كل مناسبة ليها شكل كارت وتصميمات خاصة بيها، وكل تصميم له حركة فتح وموسيقى. دوس «جرّب التصميم» تحت أي تصميم وهيتعاد المشهد من الأول فوق عشان تشوفه بنفسك.</p>
   </div>
   <div class="design-grid" id="designGrid"></div>
 </section>
@@ -1829,7 +1831,7 @@ function buildDesigns(){
   var tags=document.createElement("div");tags.className="design-tags";
   [d.motionLabel,d.musicLabel].forEach(function(t){var s=document.createElement("span");s.textContent=t;tags.appendChild(s)});
   var tier=document.createElement("span");tier.className=d.paid?"tag-gold":"tag-free";tier.textContent=(d.paid?"مميز — ضمن المميزة ":"أساسي — ضمن الأساسية ")+fmtPrice(priceFor(designTier(d)));tags.appendChild(tier);
-  meta.appendChild(tags);card.appendChild(thumb);card.appendChild(meta);
+  meta.appendChild(tags);var tryBtn=document.createElement("span");tryBtn.className="try-btn";tryBtn.textContent="جرّب التصميم";meta.appendChild(tryBtn);card.appendChild(thumb);card.appendChild(meta);
   card.addEventListener("click",function(){selectDesign(d.id,true)});
   els.grid.appendChild(card);
  });

@@ -81,6 +81,8 @@ a{color:inherit}
 .hero-copy h1 em{font-style:normal;color:var(--gold)}
 .hero-slogan{display:inline-block;margin-top:16px;padding:10px 26px;border:1.5px solid var(--gold);border-radius:999px;color:var(--gold);font-family:"Aref Ruqaa","Amiri",Georgia,serif;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.6;background:rgba(227,197,140,.07);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .hero-copy p{color:var(--muted);font-size:1.04rem;margin:14px 0 0;max-width:430px}
+.hero-photo{margin:20px 0 0;border-radius:20px;overflow:hidden;border:1.5px solid rgba(227,197,140,.45);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.hero-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 38%}
 .selected-box{margin-top:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,248,238,.09),rgba(255,248,238,.035));border-radius:var(--radius);padding:18px;backdrop-filter:blur(8px)}
 .selected-box .kicker{font-weight:800;font-size:.82rem;color:var(--gold)}
 .selected-box h2{font-family:"Aref Ruqaa","Amiri",Georgia,serif;font-size:1.65rem;margin:4px 0 2px;line-height:1.5}
@@ -114,6 +116,8 @@ a{color:inherit}
   .hero-copy h1{order:1;width:100%;font-size:2rem;text-align:center}
   .hero-copy .hero-slogan{order:2;justify-self:center;margin-inline:auto;text-align:center}
   .hero-copy>p{order:3;width:100%;text-align:center;margin-inline:auto}
+  .hero-photo{order:2;width:100%;margin-top:0}
+  .hero-photo img{aspect-ratio:16/9;max-height:240px}
   .selected-box{order:4;width:100%;margin-top:0}
   body.opened .hero-copy h1,body.opened .hero-copy>p{order:6}
   body.opened .selected-box{order:7}
@@ -554,6 +558,7 @@ a{color:inherit}
     <h1>دعوة تتفتح زي <em>مشهد من فيلم</em></h1>
     <p class="hero-slogan">مش مجرد لينك.. دي تجربة كاملة</p>
     <p>كل مناسبة ليها شكل كارت وتصميمات خاصة بيها: قوس رومانسي للخطوبة، إطار ملكي للزفاف، قوس محراب لكتب الكتاب، تذكرة حفلة لعيد الميلاد، وسحابة ناعمة للسبوع. اختار المناسبة والتصميم، غيّر الموسيقى على ذوقك، وخلّي ضيوفك يعيشوا اللحظة من أول ضغطة.</p>
+    <figure class="hero-photo"><img src="assets/ai-engagement.webp" alt="لحظة تبادل الخواتم في خطوبة" loading="eager" decoding="async" /></figure>
     <div class="selected-box">
       <div class="kicker">التصميم المختار</div>
       <h2 id="selectedName">المخمل العنابي</h2>

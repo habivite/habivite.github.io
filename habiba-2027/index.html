@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إلى حبيبة — 2027</title>
+<meta name="description" content="رسالة خاصة لحبيبة في السنة الجديدة">
+<meta property="og:title" content="إلى حبيبة — 2027">
+<meta property="og:description" content="افتحي الظرف.. في رسالة مستنياكي">
+<style>
+@font-face{font-family:Amiri;src:url(/fonts/amiri-700.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Amiri;src:url(/fonts/amiri-400.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Ruqaa;src:url(/fonts/aref-ruqaa-700.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Cinzel;src:url(/fonts/cinzel-700.woff2) format('woff2');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#d8b26a;--cream:#faf0de;--burg:#5e1224;--deep:#2a0610}
+html{scroll-behavior:smooth}
+body{font-family:Amiri,serif;background:radial-gradient(120% 90% at 50% 0%,#7a1a34 0%,#4a0c1c 45%,var(--deep) 100%);color:var(--cream);overflow-x:hidden}
+body.locked{overflow:hidden;height:100dvh}
+section{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 26px;position:relative}
+.frame{position:absolute;inset:18px;border:1px solid rgba(216,178,106,.55);border-radius:26px;pointer-events:none}
+.frame::after{content:"";position:absolute;inset:7px;border:1px solid rgba(216,178,106,.28);border-radius:20px}
+.mono{width:118px;height:118px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;gap:6px;font-family:Cinzel,serif;font-size:34px;color:var(--cream);position:relative;margin-bottom:26px}
+.mono .heart{color:#c43c54;font-size:26px}
+h1{font-family:Ruqaa,Amiri,serif;font-size:clamp(52px,13vw,84px);line-height:1.25}
+h2{font-family:Ruqaa,Amiri,serif;font-size:clamp(38px,9vw,56px);color:var(--gold);line-height:1.4;margin-bottom:18px}
+.sub{font-size:clamp(21px,5.4vw,28px);color:var(--gold);margin-top:10px}
+p{font-size:clamp(20px,5.2vw,26px);line-height:2}
+.year{font-family:Cinzel,serif;font-size:clamp(54px,14vw,88px);color:var(--gold);letter-spacing:6px;margin-top:34px}
+.en{font-family:Cinzel,serif;letter-spacing:5px;font-size:15px;margin-top:8px}
+/* envelope */
+#gate{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 90% at 50% 0%,#7a1a34 0%,#4a0c1c 45%,var(--deep) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:opacity 1.1s ease}
+#gate.gone{opacity:0;pointer-events:none}
+#gate h1{font-size:clamp(40px,10vw,60px);margin-bottom:8px}
+#gate .date{font-family:Cinzel,serif;color:var(--gold);letter-spacing:4px;margin-bottom:30px}
+.env{width:min(88vw,430px);aspect-ratio:4/5.1;position:relative;perspective:1200px}
+.env-body{position:absolute;inset:0;background:linear-gradient(160deg,#8c2140,#5e1224 60%,#430a1a);border:2px solid rgba(216,178,106,.7);border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.env-body::before,.env-body::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(216,178,106,.45) 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,rgba(216,178,106,.45) 50%,transparent 50.4%)}
+.letter-card{position:absolute;left:6%;right:6%;top:9%;height:82%;background:linear-gradient(#f7ecd4,#efe0c2);border-radius:14px;color:#4a0c1c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform 1.6s cubic-bezier(.22,.9,.3,1) .55s;z-index:2;padding:20px}
+.letter-card .big{font-family:Ruqaa,serif;font-size:44px}
+.letter-card .small{font-size:20px}
+.flap{position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(180deg,#9c2747,#6d1730);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform 1.2s cubic-bezier(.4,.1,.2,1);z-index:4;border-radius:22px 22px 0 0}
+.env.open .flap{transform:rotateX(178deg);z-index:1}
+.env.open .letter-card{transform:translateY(-46%) scale(1.04)}
+.seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c94a68,#8c1f3c 65%,#6d1730);border:3px solid var(--gold);color:var(--gold);font-size:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.5);animation:pulse 1.8s ease-in-out infinite;font-family:serif}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+.env.open .seal{opacity:0;pointer-events:none;transition:opacity .4s}
+.hint{margin-top:28px;font-size:21px;color:var(--cream)}
+/* parchment letter */
+.parchment{background:linear-gradient(#f6ead0,#eddcba);color:#4a0c1c;border-radius:22px;padding:44px 30px;max-width:560px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.parchment h2{color:#7a1a34}
+.parchment p{font-size:clamp(20px,5vw,25px)}
+.sign{margin-top:22px;font-family:Ruqaa,serif;font-size:28px;color:#7a1a34}
+/* photos */
+.gallery{display:flex;flex-direction:column;gap:26px;width:min(88vw,440px)}
+.photo{border:2px solid rgba(216,178,106,.75);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);background:#3a0816}
+.photo img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.photo figcaption{padding:14px;font-size:21px;color:var(--gold)}
+/* vinyl */
+.vinyl{width:min(72vw,330px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#17171c 0 10px,#23232b 10px 12px);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:spin 7s linear infinite paused;margin:20px 0}
+body.playing .vinyl{animation-play-state:running}
+.vinyl .label{width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9c2747,#5e1224);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:40px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#musicBtn{position:fixed;bottom:20px;inset-inline-start:20px;z-index:60;width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);background:rgba(42,6,16,.85);color:var(--gold);font-size:24px;cursor:pointer;display:none}
+body.opened #musicBtn{display:block}
+.count{display:flex;gap:14px;direction:ltr;margin-top:24px}
+.count div{background:rgba(250,240,222,.08);border:1px solid rgba(216,178,106,.6);border-radius:16px;padding:14px 10px;min-width:74px}
+.count b{display:block;font-family:Cinzel,serif;font-size:36px;color:var(--gold)}
+.count span{font-size:16px}
+.petal{position:fixed;top:-30px;z-index:40;pointer-events:none;color:rgba(232,170,160,.75);animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(112dvh) rotate(340deg)}}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+.scroll-hint{position:absolute;bottom:34px;font-size:19px;color:var(--gold);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+</style>
+</head>
+<body class="locked">
+<div id="gate">
+  <h1>رسالة ليكي يا حبيبة</h1>
+  <div class="date">01 . 01 . 2027</div>
+  <div class="env" id="env">
+    <div class="env-body"></div>
+    <div class="letter-card"><div class="big">إلى حبيبة</div><div class="small">سنة جديدة.. ولسه مختارك</div><div style="color:#c43c54;font-size:34px">♥</div></div>
+    <div class="flap"></div>
+    <button class="seal" id="seal" aria-label="افتحي الظرف">♥</button>
+  </div>
+  <div class="hint">دوسي على الختم وافتحي الظرف</div>
+</div>
+
+<section>
+  <div class="frame"></div>
+  <div class="mono reveal">E<span class="heart">♥</span>H</div>
+  <h1 class="reveal">إلى حبيبة</h1>
+  <div class="sub reveal">سنة جديدة.. ولسه مختارك</div>
+  <p class="reveal">من أول يوم، ولآخر العمر</p>
+  <div class="year reveal">2027</div>
+  <div class="en reveal">HAPPY NEW YEAR</div>
+  <div class="scroll-hint">انزلي تحت ↓</div>
+</section>
+
+<section>
+  <div class="frame"></div>
+  <div class="parchment reveal">
+    <h2>حبيبة،</h2>
+    <p>سنة عدّت بكل اللي فيها، والحاجة الوحيدة اللي عمري ما شكّيت فيها لحظة.. إنك اختياري الصح. وجودك في حياتي مش صدفة، ده أجمل قدر ربنا كتبهولي. شكرًا إنك دايمًا جنبي، وإن ضحكتك هي الحاجة اللي بتخلي أي يوم تقيل يعدّي. في السنة الجديدة، مش عاوز حاجة غير إننا نكمّل سوا، خطوة بخطوة، لحد ما الحلم يبقى بيت وحياة.</p>
+    <div class="sign">بحبك، النهارده وبكره وكل سنة</div>
+  </div>
+</section>
+
+<section id="photos">
+  <div class="frame"></div>
+  <h2 class="reveal">أحلى لحظاتنا</h2>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section>
+  <div class="frame"></div>
+  <h2 class="reveal">الأغنية دي ليكي</h2>
+  <div class="vinyl reveal"><div class="label">♥</div></div>
+  <p class="reveal">اسمعيها وافتكريني</p>
+</section>
+
+<section>
+  <div class="frame"></div>
+  <h2 class="reveal">وعدي ليكي في 2027</h2>
+  <p class="reveal" style="max-width:560px;font-size:clamp(24px,6vw,32px)">كل سنة جاية، هتلاقيني جنبك. في الفرح قبل الزعل، وفي التعب قبل الراحة. إيدي في إيدك، وقلبي مختارك من جديد كل يوم.</p>
+  <div style="color:#c43c54;font-size:64px;margin:26px 0 6px" class="reveal">♥</div>
+  <div class="sub reveal">إسلام وحبيبة</div>
+  <div class="count reveal" id="count">
+    <div><b id="cd">0</b><span>يوم</span></div>
+    <div><b id="ch">0</b><span>ساعة</span></div>
+    <div><b id="cm">0</b><span>دقيقة</span></div>
+    <div><b id="cs">0</b><span>ثانية</span></div>
+  </div>
+  <p class="reveal" style="margin-top:16px">لحد ما السنة الجديدة تبدأ.. واحنا سوا</p>
+</section>
+
+<section>
+  <div class="frame"></div>
+  <div class="mono reveal">E<span class="heart">♥</span>H</div>
+  <h1 class="reveal">كل سنة وانتي طيبة</h1>
+  <div class="sub reveal" style="font-family:Ruqaa,serif;font-size:clamp(34px,9vw,50px)">يا حبيبة</div>
+  <p class="reveal" style="margin-top:18px">سنة جديدة سعيدة علينا</p>
+  <p class="reveal">من إسلام، ليكي انتي وبس</p>
+  <div class="year reveal">2027</div>
+</section>
+
+<button id="musicBtn" aria-label="الموسيقى">♪</button>
+<audio id="music" src="/assets/audio-04-f61f7b9c33.mp3" loop preload="auto"></audio>
+<script>
+var PHOTOS=[]; /* photos added here */
+var gallery=document.getElementById('gallery');
+if(!PHOTOS.length){document.getElementById('photos').style.display='none';}
+PHOTOS.forEach(function(p){var f=document.createElement('figure');f.className='photo reveal';f.innerHTML='<img src="'+p.src+'" alt="">'+(p.caption?'<figcaption>'+p.caption+'</figcaption>':'');gallery.appendChild(f);});
+var music=document.getElementById('music'),wantMusic=false;
+function playMusic(){wantMusic=true;music.volume=0;music.play().then(function(){document.body.classList.add('playing');var v=0;var iv=setInterval(function(){v=Math.min(1,v+.05);music.volume=v;if(v>=1)clearInterval(iv);},120);}).catch(function(){});}
+setInterval(function(){if(wantMusic&&music.paused&&!document.hidden)music.play().catch(function(){});},1000);
+document.addEventListener('touchstart',function(){if(wantMusic&&music.paused)music.play().catch(function(){});},{passive:true});
+document.getElementById('seal').addEventListener('click',function(){
+  document.getElementById('env').classList.add('open');
+  playMusic();
+  setTimeout(function(){
+    document.getElementById('gate').classList.add('gone');
+    document.body.classList.remove('locked');document.body.classList.add('opened');
+    window.scrollTo(0,0);observe();
+  },2300);
+});
+document.getElementById('musicBtn').addEventListener('click',function(){
+  if(music.paused){playMusic();}else{wantMusic=false;music.pause();document.body.classList.remove('playing');}
+});
+for(var i=0;i<26;i++){var s=document.createElement('span');s.className='petal';s.textContent='❀';s.style.left=Math.random()*100+'vw';s.style.fontSize=(12+Math.random()*16)+'px';s.style.animationDuration=(9+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(s);}
+function observe(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.18});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}
+var target=new Date('2027-01-01T00:00:00+02:00').getTime();
+function tick(){var d=Math.max(0,target-Date.now());var days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,sec=Math.floor(d/1e3)%60;
+document.getElementById('cd').textContent=days;document.getElementById('ch').textContent=h;document.getElementById('cm').textContent=m;document.getElementById('cs').textContent=sec;}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

@@ -73,6 +73,21 @@ body.opened #musicBtn{display:block}
 .reveal.in{opacity:1;transform:none}
 .scroll-hint{position:absolute;bottom:34px;font-size:19px;color:var(--gold);animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+#photos{overflow:hidden}
+.rain{position:absolute;inset:0;overflow:hidden}
+.rain-photo{position:absolute;top:-46vh;width:31vw;max-width:170px;border:2px solid rgba(216,178,106,.8);border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 16px 40px rgba(0,0,0,.55);animation:photoFall linear infinite;background:#3a0816}
+.rain-photo img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover}
+.rain-photo figcaption{padding:7px 4px;font-size:14px;color:var(--gold);background:rgba(42,6,16,.92)}
+@keyframes photoFall{to{transform:translateY(165dvh) rotate(var(--rot))}}
+#photos h2{position:relative;z-index:3;text-shadow:0 3px 18px rgba(0,0,0,.8)}
+#photos .rain-hint{position:relative;z-index:3;text-shadow:0 3px 18px rgba(0,0,0,.8)}
+#lightbox{position:fixed;inset:0;z-index:90;background:rgba(20,2,8,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:22px}
+#lightbox.show{display:flex}
+#lightbox img{max-width:94vw;max-height:82dvh;border:3px solid var(--gold);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.7);animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+#lightbox .cap{margin-top:16px;font-size:26px;color:var(--gold)}
+#lightbox .close{position:absolute;top:18px;inset-inline-end:18px;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:rgba(42,6,16,.9);color:var(--cream);font-size:26px;cursor:pointer}
 </style>
 </head>
 <body class="locked">
@@ -111,7 +126,7 @@ body.opened #musicBtn{display:block}
 <section id="photos">
   <div class="frame"></div>
   <h2 class="reveal">أحلى لحظاتنا</h2>
-  <div class="gallery" id="gallery"></div>
+  <div class="rain" id="gallery"></div><p class="rain-hint reveal">دوسي على أي صورة وهي نازلة.. هتظهر قدامك ♥</p>
 </section>
 
 <section>
@@ -146,13 +161,16 @@ body.opened #musicBtn{display:block}
   <div class="year reveal">2027</div>
 </section>
 
+<div id="lightbox"><button class="close" id="lbClose" aria-label="اقفلي">✕</button><img id="lbImg" alt=""><div class="cap" id="lbCap"></div></div>
 <button id="musicBtn" aria-label="الموسيقى">♪</button>
 <audio id="music" src="/assets/audio-04-f61f7b9c33.mp3" loop preload="auto"></audio>
 <script>
-var PHOTOS=[]; /* photos added here */
+var PHOTOS=[{src:'photo-01.jpg',caption:'ضحكتك أحلى بداية ♥'},{src:'photo-02.jpg',caption:'معاكي الدنيا أهدى ♥'},{src:'photo-03.jpg',caption:'كل صورة وليها حكاية ♥'},{src:'photo-04.jpg',caption:'وجودك جنبي نعمة ♥'},{src:'photo-05.jpg',caption:'أجمل قدر ♥'},{src:'photo-06.jpg',caption:'إيدك في إيدي دايمًا ♥'},{src:'photo-07.jpg',caption:'لحظة من العمر ♥'},{src:'photo-08.jpg',caption:'بحبك في كل حالاتك ♥'},{src:'photo-09.jpg',caption:'عيونك بيتي ♥'},{src:'photo-10.jpg',caption:'معاكي الوقت بيحلو ♥'},{src:'photo-11.jpg',caption:'أنتِ الاختيار الصح ♥'},{src:'photo-12.jpg',caption:'كل يوم بحبك أكتر ♥'},{src:'photo-13.jpg',caption:'سوا على طول ♥'},{src:'photo-14.jpg',caption:'قلبي اختارك ♥'},{src:'photo-15.jpg',caption:'أحلى صدفة ♥'},{src:'photo-16.jpg',caption:'ولسه اللي جاي أحلى ♥'}];
 var gallery=document.getElementById('gallery');
 if(!PHOTOS.length){document.getElementById('photos').style.display='none';}
-PHOTOS.forEach(function(p){var f=document.createElement('figure');f.className='photo reveal';f.innerHTML='<img src="'+p.src+'" alt="">'+(p.caption?'<figcaption>'+p.caption+'</figcaption>':'');gallery.appendChild(f);});
+PHOTOS.forEach(function(p,i){var f=document.createElement('figure');f.className='rain-photo';var col=i%3;f.style.left=(3+col*33+((i*7)%5))+'%';f.style.animationDuration=(13+(i%5)*2.6)+'s';f.style.animationDelay=(-(i*1.9))+'s';f.style.setProperty('--rot',((i%2?1:-1)*(3+(i%4)*2))+'deg');f.innerHTML='<img src="'+p.src+'" alt="">'+(p.caption?'<figcaption>'+p.caption+'</figcaption>':'');f.addEventListener('click',function(){document.getElementById('lbImg').src=p.src;document.getElementById('lbCap').textContent=p.caption||'';document.getElementById('lightbox').classList.add('show');});gallery.appendChild(f);});
+document.getElementById('lbClose').addEventListener('click',function(){document.getElementById('lightbox').classList.remove('show');});
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)this.classList.remove('show');});
 var music=document.getElementById('music'),wantMusic=false;
 function playMusic(){wantMusic=true;music.volume=0;music.play().then(function(){document.body.classList.add('playing');var v=0;var iv=setInterval(function(){v=Math.min(1,v+.05);music.volume=v;if(v>=1)clearInterval(iv);},120);}).catch(function(){});}
 setInterval(function(){if(wantMusic&&music.paused&&!document.hidden)music.play().catch(function(){});},1000);

@@ -88,6 +88,18 @@ body.opened #musicBtn{display:block}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 #lightbox .cap{margin-top:16px;font-size:26px;color:var(--gold)}
 #lightbox .close{position:absolute;top:18px;inset-inline-end:18px;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:rgba(42,6,16,.9);color:var(--cream);font-size:26px;cursor:pointer}
+
+/* cuter envelope */
+.env{filter:drop-shadow(0 26px 50px rgba(0,0,0,.45))}
+.env-body{background:linear-gradient(160deg,#f6c9d4,#e89db4 55%,#dd7f9c)!important;border:3px dashed rgba(255,244,230,.85);border-radius:30px!important}
+.flap{background:linear-gradient(180deg,#f9d7e0,#efabc0)!important;border-radius:30px 30px 0 0}
+.seal{background:radial-gradient(circle at 35% 30%,#e56b8c,#c43c54 65%,#a52a44)!important;border:3px solid #ffe9c9!important;color:#fff3e2!important;box-shadow:0 14px 34px rgba(164,42,68,.55),inset 0 0 0 6px rgba(255,233,201,.35)!important}
+.seal::before{content:'🎀';position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:38px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.env::before,.env::after{content:'♥';position:absolute;color:#f6c9d4;font-size:30px;z-index:6;animation:floatHeart 2.6s ease-in-out infinite;text-shadow:0 4px 14px rgba(0,0,0,.35)}
+.env::before{left:-14px;top:16%}
+.env::after{right:-14px;top:64%;animation-delay:1.2s;font-size:24px}
+@keyframes floatHeart{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+.letter-card{border:2px dashed rgba(196,60,84,.45)}
 </style>
 </head>
 <body class="locked">
@@ -163,7 +175,7 @@ body.opened #musicBtn{display:block}
 
 <div id="lightbox"><button class="close" id="lbClose" aria-label="اقفلي">✕</button><img id="lbImg" alt=""><div class="cap" id="lbCap"></div></div>
 <button id="musicBtn" aria-label="الموسيقى">♪</button>
-<audio id="music" src="song.mp3" loop preload="auto"></audio>
+<audio id="music" src="song.mp3?v=3" loop preload="auto"></audio>
 <script>
 var PHOTOS=[{src:'photo-01.jpg',caption:'ضحكتك أحلى بداية ♥'},{src:'photo-02.jpg',caption:'معاكي الدنيا أهدى ♥'},{src:'photo-03.jpg',caption:'كل صورة وليها حكاية ♥'},{src:'photo-04.jpg',caption:'وجودك جنبي نعمة ♥'},{src:'photo-05.jpg',caption:'أجمل قدر ♥'},{src:'photo-06.jpg',caption:'إيدك في إيدي دايمًا ♥'},{src:'photo-07.jpg',caption:'لحظة من العمر ♥'},{src:'photo-08.jpg',caption:'بحبك في كل حالاتك ♥'},{src:'photo-09.jpg',caption:'عيونك بيتي ♥'},{src:'photo-10.jpg',caption:'معاكي الوقت بيحلو ♥'},{src:'photo-11.jpg',caption:'أنتِ الاختيار الصح ♥'},{src:'photo-12.jpg',caption:'كل يوم بحبك أكتر ♥'},{src:'photo-13.jpg',caption:'سوا على طول ♥'},{src:'photo-14.jpg',caption:'قلبي اختارك ♥'},{src:'photo-15.jpg',caption:'أحلى صدفة ♥'},{src:'photo-16.jpg',caption:'ولسه اللي جاي أحلى ♥'}];
 var gallery=document.getElementById('gallery');
@@ -172,7 +184,7 @@ PHOTOS.forEach(function(p,i){var f=document.createElement('figure');f.className=
 document.getElementById('lbClose').addEventListener('click',function(){document.getElementById('lightbox').classList.remove('show');});
 document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)this.classList.remove('show');});
 var music=document.getElementById('music'),wantMusic=false;
-function playMusic(){wantMusic=true;music.volume=0;music.play().then(function(){document.body.classList.add('playing');var v=0;var iv=setInterval(function(){v=Math.min(1,v+.05);music.volume=v;if(v>=1)clearInterval(iv);},120);}).catch(function(){});}
+function playMusic(){wantMusic=true;music.volume=0.9;music.play().then(function(){document.body.classList.add('playing');music.volume=0.9;}).catch(function(){});}
 setInterval(function(){if(wantMusic&&music.paused&&!document.hidden)music.play().catch(function(){});},1000);
 document.addEventListener('touchstart',function(){if(wantMusic&&music.paused)music.play().catch(function(){});},{passive:true});
 document.getElementById('seal').addEventListener('click',function(){
